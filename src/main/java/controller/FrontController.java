@@ -15,6 +15,8 @@ import javax.servlet.http.HttpSession;
 import action.Action;
 import action.LoginAction;
 import action.LogoutAction;
+import action.RegisterAction;
+import action.RegisterConfirmAction;
 
 @WebServlet("/draw/*")
 public class FrontController extends HttpServlet {
@@ -28,6 +30,8 @@ public class FrontController extends HttpServlet {
 	public void init() {
 		actions.put("/login", new LoginAction());
 		actions.put("/logout", new LogoutAction());
+		actions.put("/register", new RegisterAction());
+		actions.put("/registerConfirm", new RegisterConfirmAction());
 	}
 
 	//画面遷移用メソッド
@@ -74,7 +78,7 @@ public class FrontController extends HttpServlet {
 		case "/login":
 			nextPath = "/login";
 			break;
-		//user/register.jspを表示
+		//register.jspを表示
 		case "/register":
 			nextPath = "/user/register";
 			break;
@@ -107,7 +111,8 @@ public class FrontController extends HttpServlet {
 		HttpSession session = request.getSession(false);
 		if (session == null || session.getAttribute("user") == null) {
 			if (!"/login".equals(pathInfo)
-					&& !"/register".equals(pathInfo)) {
+					&& !"/register".equals(pathInfo)
+					&& !"/registerConfirm".equals(pathInfo)) {
 				response.sendRedirect(request.getContextPath() + "/draw/about");
 				return;
 			}

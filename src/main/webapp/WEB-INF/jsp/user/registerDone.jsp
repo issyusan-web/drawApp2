@@ -1,0 +1,18 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+	pageEncoding="UTF-8"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>会員登録完了</title>
+<%@ include file="/WEB-INF/jsp/common/header.jsp"%>
+</head>
+<body>
+	<h1 class="headline blue-design">ユーザー登録完了</h1>
+	<h2 class="center">ユーザー登録が完了しました</h2>
+	<p class="center">
+		<a class="returnadmin blue-design" href="${pageContext.request.contextPath}/draw/login">ログイン画面へ</a>
+	</p>
+</body>
+</html>

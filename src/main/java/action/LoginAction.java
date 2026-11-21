@@ -24,8 +24,6 @@ public class LoginAction implements Action{
 		if (loginId == null || loginId.isEmpty() ||
 				password == null || password.isEmpty()) {
 			request.setAttribute("loginError", "ログインIDとパスワードを入力してください。");
-			//RequestDispatcher rd = request.getRequestDispatcher("/WEB-INF/jsp/login.jsp");
-			//rd.forward(request, response);
 			return "/login";
 		}
 
@@ -38,7 +36,6 @@ public class LoginAction implements Action{
 			//セッションスコープに user を保存。
 			HttpSession session = request.getSession();
 			session.setAttribute("user", user);
-			//response.sendRedirect(request.getContextPath() + "/memberSelectAllController");
 			return "/admin/admin";
 
 			// ログイン ID やパスワードが間違っていた場合は
@@ -46,8 +43,6 @@ public class LoginAction implements Action{
 			//リクエストスコープにエラーメッセージを格納。
 			request.setAttribute("loginError", "ログインID またはパスワードが間違っています。");
 			//loginページに戻して、再入力を促す。
-			//RequestDispatcher rd = request.getRequestDispatcher("/WEB-INF/jsp/login.jsp");
-			//rd.forward(request, response);
 			return "/login";
 		}
 	}
