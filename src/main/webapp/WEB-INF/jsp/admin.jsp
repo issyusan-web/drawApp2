@@ -26,7 +26,7 @@
 	<c:choose>
 		<c:when test="${user.auth == 0}">
 			<p class="center">
-				<a href="${pageContext.request.contextPath}/MyPageController"><img
+				<a href="${pageContext.request.contextPath}/draw/myPage"><img
 					src="${pageContext.request.contextPath}/img/information.png"
 					alt="マイページ"></a>
 			</p>

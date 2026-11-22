@@ -10,7 +10,7 @@
 
 <!-- ユーザー情報の編集、削除をするページ -->
 <body>
-	<h1 class="headline">マイページ</h1>
+	<h1 class="headline blue-design">マイページ</h1>
 	<p style="text-align: right">${user.name}様ログイン中</p>
 	<div class="center">
 		<table border=1>
@@ -32,14 +32,14 @@
 		</table>
 	</div>
 	<p class="center">
-		<a class="returnadmin" href="${pageContext.request.contextPath}/edit">ユーザー情報の編集</a>
+		<a class="returnadmin blue-design" href="${pageContext.request.contextPath}/draw/edit">ユーザー情報の編集</a>
 	</p>
 	<p class="center">
-		<a class="returnadmin"
-			href="${pageContext.request.contextPath}/delete">退会する方はこちら</a>
+		<a class="returnadmin blue-design"
+			href="${pageContext.request.contextPath}/draw/delete">退会する方はこちら</a>
 	</p>
 	<p class="center">
-		<a class="returnadmin" href="${pageContext.request.contextPath}/admin">管理ページに戻る</a>
+		<a class="returnadmin blue-design" href="${pageContext.request.contextPath}/draw/admin">管理ページに戻る</a>
 	</p>
 
 	<script src="${pageContext.request.contextPath}/js/pass.js"></script>

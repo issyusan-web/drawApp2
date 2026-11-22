@@ -17,7 +17,7 @@ public class LogoutAction implements Action {
 			throws ServletException, IOException {
 		// セッションオブジェクト取得（無ければnull）
 		HttpSession session = request.getSession(false);
-		// セッションが存在すれば破棄し、ログイン画面にリダイレクトする。
+		// セッションが存在すれば破棄し、アプリ説明画面にリダイレクトする。
 		if (session != null) {
 			session.invalidate();
 		}
