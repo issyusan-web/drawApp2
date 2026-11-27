@@ -1,19 +1,23 @@
 package action.user;
 
 import java.io.IOException;
+import java.sql.SQLException;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 
 import action.Action;
+import domain.User;
+import service.UserService;
 import validation.Validation;
 
 //ユーザー情報を変更するクラス
 public class EditAction implements Action {
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response)
-			throws ServletException, IOException {
+			throws ServletException, IOException,SQLException {
 		request.setCharacterEncoding("UTF-8");
 
 		// ユーザーが入力した値を取得 
@@ -34,7 +38,24 @@ public class EditAction implements Action {
 		if (validation.hasErrorMsg()) {
 			request.setAttribute("errorMsg", validation.getErrorMsgList());
 			return "/user/edit";
+			
 		} else {
+			// ログイン中のユーザーIDを取得
+		    HttpSession session = request.getSession(false);
+		    User user = (User) session.getAttribute("user");
+		    int id = user.getId();
+
+		    // ログインIDの重複チェック
+		    UserService userService = new UserService();
+		    boolean result = userService.isLoginIdAvailableForUpdate(id, editLoginId);
+
+		    if (!result) {
+		        validation.addErrorMsg("入力いただいた ID「" + editLoginId + "」はすでに使われています");
+		        request.setAttribute("errorMsg", validation.getErrorMsgList());
+		        return "/user/edit";
+		    }
+
+			
 			// 変更後の値をリクエストスコープへ保存して確認画面へ 
 			request.setAttribute("editLoginId", editLoginId);
 			request.setAttribute("editName", editName);

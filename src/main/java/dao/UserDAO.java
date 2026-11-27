@@ -13,7 +13,7 @@ import dto.UserDTO;
 public class UserDAO extends BaseDAO {
 
 	//受け取ったloginIdを元にDBからユーザー情報を取得するメソッド。
-	public UserDTO selectByLoginId(String loginId) {
+	public UserDTO selectByLoginId(String loginId) throws SQLException {
 		UserDTO dto = null;
 		String sql = "SELECT id,login_id,password,name,auth FROM users WHERE login_id = ?";
 
@@ -36,13 +36,12 @@ public class UserDAO extends BaseDAO {
 					dto.setAuth(rs.getInt("auth"));
 				}
 			}
-		} catch (SQLException e) {
-			e.printStackTrace();
 		}
 		return dto;
 	}
 
-	public int insert(UserDTO dto) {
+	//新規ユーザー情報をDBに登録するメソッド
+	public int insert(UserDTO dto) throws SQLException {
 		int result = 0;
 		String sql = "INSERT INTO users(login_id, password, name) VALUES(?, ?, ?)";
 
@@ -58,13 +57,12 @@ public class UserDAO extends BaseDAO {
 			// DB への insert が成功した件数が int 型で返却される 
 			result = ps.executeUpdate();
 			tm.commit();
-		} catch (SQLException e) {
-			e.printStackTrace();
 		}
 		return result;
 	}
 
-	public int edit(UserDTO dto) {
+	//既存のユーザー情報を更新するメソッド
+	public int update(UserDTO dto) throws SQLException {
 		int result = 0;
 		String sql = "UPDATE users SET password = ?, name = ?,login_id = ? WHERE id = ?";
 
@@ -81,13 +79,12 @@ public class UserDAO extends BaseDAO {
 			// DB への update が成功した件数が int 型で返却される 
 			result = ps.executeUpdate();
 			tm.commit();
-		} catch (SQLException e) {
-			e.printStackTrace();
 		}
 		return result;
 	}
 
-	public int delete(int id) {
+	//IDを元にユーザー情報を削除するメソッド
+	public int delete(int id) throws SQLException {
 		int result = 0;
 		String sql = "DELETE FROM users WHERE id = ?";
 
@@ -101,13 +98,12 @@ public class UserDAO extends BaseDAO {
 			// DBへのdeleteが成功した件数がint型で返却される
 			result = ps.executeUpdate();
 			tm.commit();
-		} catch (SQLException e) {
-			e.printStackTrace();
 		}
 		return result;
 	}
 
-	public List<UserDTO> selectAll() {
+	//全てのユーザー情報を取得するメソッド
+	public List<UserDTO> selectAll() throws SQLException {
 		List<UserDTO> userList = new ArrayList<UserDTO>();
 		UserDTO dto = null;
 		String sql = "SELECT id,login_id,password,name,auth FROM users ORDER BY id";
@@ -126,15 +122,12 @@ public class UserDAO extends BaseDAO {
 				dto.setAuth(rs.getInt("auth"));
 				userList.add(dto);
 			}
-			return userList;
-		} catch (SQLException e) {
-			e.printStackTrace();
 		}
 		return userList;
 	}
 
 	//IDを元に１人分のユーザー情報を取得する
-	public UserDTO selectById(int id) {
+	public UserDTO selectById(int id) throws SQLException {
 		UserDTO dto = null;
 		String sql = "SELECT id,login_id,password,name,auth FROM users WHERE id = ?";
 		try (Connection conn = getConnection();
@@ -151,8 +144,6 @@ public class UserDAO extends BaseDAO {
 					dto.setAuth(rs.getInt("auth"));
 				}
 			}
-		} catch (SQLException e) {
-			e.printStackTrace();
 		}
 		return dto;
 	}

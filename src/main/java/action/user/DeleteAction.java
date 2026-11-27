@@ -1,6 +1,7 @@
 package action.user;
 
 import java.io.IOException;
+import java.sql.SQLException;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
@@ -9,13 +10,13 @@ import javax.servlet.http.HttpSession;
 
 import action.Action;
 import domain.User;
-import service.UserDeleteService;
+import service.UserService;
 
 //ユーザーを削除するクラス
 public class DeleteAction implements Action {
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response)
-			throws ServletException, IOException {
+			throws ServletException, IOException, SQLException {
 		request.setCharacterEncoding("UTF-8");
 
 		//ユーザーIDの取得
@@ -24,8 +25,8 @@ public class DeleteAction implements Action {
 		int id = user.getId();
 
 		// 削除したユーザー情報のloginIdをDomainに格納
-		UserDeleteService deleteService = new UserDeleteService();
-		boolean result = deleteService.userDeleteDo(id);
+		UserService userService = new UserService();
+		boolean result = userService.deleteUser(id);
 
 		// 削除が成功した場合はresultにtrueが格納されている
 		if (result) {

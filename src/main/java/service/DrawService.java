@@ -1,0 +1,45 @@
+package service;
+
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import dao.DrawDAO;
+import domain.Draw;
+import dto.DrawDTO;
+
+//Drawテーブルに関するserviceクラス
+public class DrawService {
+	//Drawテーブルから、受け取ったuserIdが持つ、くじ引きを全て取得するメソッド
+	public List<Draw> getDrawsByUserId(int userId) throws SQLException {
+		//DAOの呼び出し
+		DrawDAO drawDAO = new DrawDAO();
+		//全件取得、戻り値はインスタンスが入ったリスト
+		List<DrawDTO> drawsList = drawDAO.selectByUserId(userId);
+		//Domain用のリスト作成
+		List<Draw> draws = new ArrayList<>();
+
+		//取得した全件分のインスタンスを保存するDomainのListを準備
+		for (DrawDTO dto : drawsList) {
+			draws.add(new Draw(dto.getId(), dto.getName(), dto.getUserId()));
+		}
+		return draws;
+	}
+
+	public int createDraw(Draw draw) throws SQLException {
+		//DomainをDTOへ格納
+		DrawDTO dto = new DrawDTO(draw.getName(), draw.getUserId());
+		//DAOの呼び出し
+		DrawDAO drawDAO = new DrawDAO();
+		int drawId = drawDAO.insert(dto);
+		return drawId;
+
+	}
+
+	public boolean isDrawOwnedByUser(int drawId, int userId)
+			throws SQLException {
+		DrawDAO dao = new DrawDAO();
+		boolean result =dao.existsByIdAndUserId(drawId,userId);
+		return result;
+	}
+}

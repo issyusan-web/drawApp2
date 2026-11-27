@@ -15,7 +15,6 @@ public class TransactionManager implements AutoCloseable {
 	}
 
 	// トランザクションをコミット（=処理を確定させる） 
-	// DB 接続がない場合は例外をスローする。
 	public void commit() {
 		this.isCommit = true;
 	}
@@ -27,18 +26,17 @@ public class TransactionManager implements AutoCloseable {
 	}
 
 	// トランザクションを終了し、接続を閉じる。 
-	public void close() {
-		try {
-			if (conn != null) {
+	public void close() throws SQLException {
+		if (conn != null) {
+			try {
 				if (isCommit) {
 					conn.commit();// コミットが指示されていればコミット 
 				} else {
 					conn.rollback();// そうでなければロールバック 
 				}
+			} finally {
 				conn.close();// 接続を閉じる
 			}
-		} catch (SQLException e) {
-			e.printStackTrace();
 		}
 	}
 }

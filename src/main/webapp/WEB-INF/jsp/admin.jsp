@@ -13,11 +13,17 @@
 <body>
 	<h1 class="headline blue-design">管理ページ</h1>
 	<p style="text-align: right">${user.name}様ログイン中</p>
+
+	<div class="member-container">
+		<c:forEach var="draw" items="${drawsList}">
+			<div class="member-icon">${draw.name}</div>
+		</c:forEach>
+	</div>
 	<p class="center">
-		<a href="${pageContext.request.contextPath}/memberRegister"><img
-			src="${pageContext.request.contextPath}/img/Regist.png" alt="メンバー登録"></a>
+		<a href="${pageContext.request.contextPath}/draw/targetRegister"><img
+			src="${pageContext.request.contextPath}/img/Regist.png" alt="抽選対象登録"></a>
 		<a href="${pageContext.request.contextPath}/memberSelectDelete"><img
-			src="${pageContext.request.contextPath}/img/Delete.png" alt="メンバー削除"></a>
+			src="${pageContext.request.contextPath}/img/Delete.png" alt="抽選対象削除"></a>
 		<a href="${pageContext.request.contextPath}/memberDelete"><img
 			src="${pageContext.request.contextPath}/img/AllDelete.png"
 			alt="メンバー全削除"></a>

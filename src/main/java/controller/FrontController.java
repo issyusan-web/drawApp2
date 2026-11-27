@@ -15,6 +15,8 @@ import javax.servlet.http.HttpSession;
 import action.Action;
 import action.LoginAction;
 import action.LogoutAction;
+import action.admin.DrawListAction;
+import action.target.TargetRegisterAction;
 import action.user.DeleteAction;
 import action.user.EditAction;
 import action.user.EditConfirmAction;
@@ -45,6 +47,8 @@ public class FrontController extends HttpServlet {
 		actions.put("/editConfirm", new EditConfirmAction());
 		//ユーザー情報削除処理
 		actions.put("/delete", new DeleteAction());
+		//
+		actions.put("/targetRegister", new TargetRegisterAction());
 	}
 
 	//画面遷移用メソッド
@@ -76,41 +80,51 @@ public class FrontController extends HttpServlet {
 		//遷移先のパスが入る変数
 		String nextPath = "";
 
-		//pathInfoの中身を判定後、遷移先のパスを格納
-		switch (pathInfo) {
+		try {
+			//pathInfoの中身を判定後、遷移先のパスを格納
+			switch (pathInfo) {
 
-		//トップ画面を表示
-		case "/about":
-			nextPath = "/about";
-			break;
-		//マイページを表示
-		case "/myPage":
-			nextPath = "/myPage";
-			break;
-		//管理ページを表示
-		case "/admin":
-			nextPath = "/admin";
-			break;
-		//ログイン画面を表示
-		case "/login":
-			nextPath = "/login";
-			break;
-		//新規登録画面を表示
-		case "/register":
-			nextPath = "/user/register";
-			break;
-		//ユーザー情報更新画面を表示
-		case "/edit":
-			nextPath = "/user/edit";
-			break;
-		//ユーザー情報削除画面を表示
-		case "/delete":
-			nextPath = "/user/deleteConfirm";
-			break;
+			//トップ画面を表示
+			case "/about":
+				nextPath = "/about";
+				break;
+			//マイページを表示
+			case "/myPage":
+				nextPath = "/myPage";
+				break;
+			//管理ページを表示
+			case "/admin":
+				new DrawListAction().execute(request, response);
+				nextPath = "/admin";
+				break;
+			//ログイン画面を表示
+			case "/login":
+				nextPath = "/login";
+				break;
+			//新規登録画面を表示
+			case "/register":
+				nextPath = "/user/register";
+				break;
+			//ユーザー情報更新画面を表示
+			case "/edit":
+				nextPath = "/user/edit";
+				break;
+			//ユーザー情報削除画面を表示
+			case "/delete":
+				nextPath = "/user/deleteConfirm";
+				break;
+			//くじ引き対象登録画面を表示
+			case "/targetRegister":
+				nextPath = "/target/targetRegister";
+				break;
 
-		//どれにも当てはまらなければ404を表示
-		default:
-			response.sendError(HttpServletResponse.SC_NOT_FOUND);
+			//どれにも当てはまらなければ404を表示
+			default:
+				response.sendError(HttpServletResponse.SC_NOT_FOUND);
+				return;
+			}
+		} catch (Exception e) {
+			handleException(request, response, e);
 			return;
 		}
 
@@ -154,16 +168,43 @@ public class FrontController extends HttpServlet {
 			return;
 		}
 
-		//処理メソッドを実行し、遷移先のパスとなる文字列を取得
-		nextPath = action.execute(request, response);
-		//もしnextPathの中身がnullなら、処理を終了
-		if (nextPath == null) {
+		try {
+			//処理メソッドを実行し、遷移先のパスとなる文字列を取得
+			nextPath = action.execute(request, response);
+			//もしnextPathの中身がnullなら、処理を終了
+			if (nextPath == null) {
+				return;
+			}
+		} catch (Exception e) {
+			handleException(request, response, e);
 			return;
 		}
 		//nextPathを使ってJSPに遷移する
 		RequestDispatcher rd = request.getRequestDispatcher("/WEB-INF/jsp" + nextPath + ".jsp");
 		rd.forward(request, response);
 
+	}
+
+	//共通の例外処理
+	private void handleException(HttpServletRequest request,
+			HttpServletResponse response, Exception e)
+			throws ServletException, IOException {
+
+		//開発者向けのエラー情報を出力
+		e.printStackTrace();
+
+		//利用者向けのエラーメッセージ
+		request.setAttribute("msg",
+				"処理中にエラーが発生しました。");
+
+		//HTTPステータスコードを500に設定
+		response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+
+		//既にレスポンスが確定していない場合にエラー画面へ遷移
+		if (!response.isCommitted()) {
+			RequestDispatcher rd = request.getRequestDispatcher("/WEB-INF/jsp/error.jsp");
+			rd.forward(request, response);
+		}
 	}
 
 }

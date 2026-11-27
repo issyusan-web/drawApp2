@@ -1,6 +1,7 @@
 package action;
 
 import java.io.IOException;
+import java.sql.SQLException;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
@@ -8,14 +9,14 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
 import domain.User;
-import service.UserLoginService;
+import service.UserService;
 
 //ログインリクエストを処理するクラス
 public class LoginAction implements Action {
 	//ユーザーの入力した情報をチェックして、登録されてるユーザーか確認する。
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response)
-			throws ServletException, IOException {
+			throws ServletException, IOException, SQLException {
 		request.setCharacterEncoding("UTF-8");
 
 		// ユーザーが入力した情報を取得 
@@ -32,15 +33,17 @@ public class LoginAction implements Action {
 		}
 
 		// UserLoginService の loginCheck メソッドに取得した情報を渡す 
-		UserLoginService loginService = new UserLoginService();
-		User user = loginService.loginCheck(loginId, password);
+		UserService userService = new UserService();
+		User user = userService.authenticate(loginId, password);
 
 		// ログインに成功した場合
 		if (user != null) {
 			//セッションスコープに user を保存。
 			HttpSession session = request.getSession();
 			session.setAttribute("user", user);
-			return "/admin";
+			//管理ページへリダイレクト
+			response.sendRedirect(request.getContextPath() + "/draw/admin");
+			return null;
 
 			//ログインIDやパスワードが間違っていた場合
 		} else {

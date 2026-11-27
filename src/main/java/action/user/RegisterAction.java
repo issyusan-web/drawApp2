@@ -1,6 +1,7 @@
 package action.user;
 
 import java.io.IOException;
+import java.sql.SQLException;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
@@ -8,7 +9,7 @@ import javax.servlet.http.HttpServletResponse;
 
 import action.Action;
 import domain.User;
-import service.UserRegisterService;
+import service.UserService;
 import validation.Validation;
 
 //新規ユーザー登録するクラス
@@ -16,7 +17,7 @@ public class RegisterAction implements Action {
 	//ユーザーが入力した情報をチェックして、問題なければ内容確認画面へ移動するメソッド
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response)
-			throws ServletException, IOException {
+			throws ServletException, IOException, SQLException {
 		request.setCharacterEncoding("UTF-8");
 
 		//ユーザーが入力した情報を取得 
@@ -41,15 +42,16 @@ public class RegisterAction implements Action {
 			return "/user/register";
 		}
 
-		//問題なければ、ユーザー情報を Domain に格納 
-		User user = new User(loginId, password, name);
+		
 		// 新規登録したいユーザーが DB に既に存在するかチェック 
-		UserRegisterService registerService = new UserRegisterService();
+		UserService userService = new UserService();
 		//ユーザーが存在すればfalse、しない場合はtrueが result に格納される
-		boolean result = registerService.userEntryConfirm(user);
+		boolean result = userService.isLoginIdAvailable(loginId);
 
 		//resultの中身がtrueなら
 		if (result) {
+			//問題なければ、ユーザー情報を Domain に格納 
+			User user = new User(loginId, password, name);
 			// リクエストスコープに Domain を格納する
 			request.setAttribute("user", user);
 			return "/user/registerConfirm";

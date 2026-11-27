@@ -5,13 +5,13 @@
 --ENCODING = 'UTF8'は「文字列データを UTF-8 として保存・解釈する」
 --TEMPLATE = template0;は「まっさらな空のデータベースをテンプレートにして、新しいDBを作る」
 
-CREATE DATABASE drawapp2
+CREATE DATABASE drawapp
     WITH
     ENCODING = 'UTF8'
     TEMPLATE = template0;
 
 -- ② 既存テーブルがあれば削除（外部キーもまとめて落とす）
-DROP TABLE IF EXISTS entry CASCADE;
+DROP TABLE IF EXISTS draw_targets CASCADE;
 DROP TABLE IF EXISTS draw CASCADE;
 DROP TABLE IF EXISTS users  CASCADE;
 
@@ -30,7 +30,7 @@ CREATE TABLE users (
     auth      INTEGER NOT NULL DEFAULT 0 CHECK (auth IN (0, 1))
 );
 
--- ④ drawテーブル（ユーザーが持つくじ引き情報）
+-- ④ drawsテーブル（ユーザーが持つくじ引き情報）
 --   ・id       :自動採番 PK
 --   ・name     :くじ引き名
 --   ・user_id :users.idへのFK
@@ -48,7 +48,7 @@ CREATE TABLE draws(
 -- ⑤ entryテーブル（くじに登録する対象）
 --   ・id       : 自動採番 PK
 --   ・name     : 対象名
---   ・draw_id : draw.id へのFK
+--   ・draw_id : draws.id へのFK
 --              親ユーザー削除時に自動で一緒に削除（ON DELETE CASCADE）
 
 CREATE TABLE draw_targets (

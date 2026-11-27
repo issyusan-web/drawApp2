@@ -1,6 +1,7 @@
 package action.user;
 
 import java.io.IOException;
+import java.sql.SQLException;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
@@ -8,12 +9,12 @@ import javax.servlet.http.HttpServletResponse;
 
 import action.Action;
 import domain.User;
-import service.UserRegisterService;
+import service.UserService;
 
 public class RegisterConfirmAction implements Action {
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response)
-			throws ServletException, IOException {
+			throws ServletException, IOException, SQLException {
 		request.setCharacterEncoding("UTF-8");
 
 		//ユーザーが入力した情報を取得
@@ -22,8 +23,8 @@ public class RegisterConfirmAction implements Action {
 		String name = request.getParameter("name");
 		// 登録する会員情報を Domain に格納 
 		User user = new User(loginId, password, name);
-		UserRegisterService userRegister = new UserRegisterService();
-		boolean result = userRegister.userEntryDo(user);
+		UserService userService  = new UserService();
+		boolean result = userService.registerUser(user);
 
 		// 登録に成功した場合は result に true が格納されている
 		if (result) {
