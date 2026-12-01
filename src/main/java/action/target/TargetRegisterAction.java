@@ -47,6 +47,7 @@ public class TargetRegisterAction implements Action {
 		// 空入力のみだった場合
 		if (nameList.isEmpty()) {
 			request.setAttribute("msg", "名前が1件も入力されていません。");
+			new DrawListAction().execute(request, response);
 			return "/target/targetRegister";
 		}
 
@@ -67,11 +68,15 @@ public class TargetRegisterAction implements Action {
 				drawId = Integer.parseInt(request.getParameter("drawId"));
 			} catch (NumberFormatException e) {
 				request.setAttribute("msg", "くじ引きを正しく選択してください。");
+				new DrawListAction().execute(request, response);
 				return "/target/targetRegister";
 			}
+
+			//所有者チェック
 			boolean result = drawService.isDrawOwnedByUser(drawId, userId);
 			if (!result) {
 				request.setAttribute("msg", "指定されたくじ引きは利用できません。");
+				new DrawListAction().execute(request, response);
 				return "/target/targetRegister";
 			}
 		}

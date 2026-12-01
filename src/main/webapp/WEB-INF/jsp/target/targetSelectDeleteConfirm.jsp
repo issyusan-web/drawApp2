@@ -11,7 +11,7 @@
 
 <!-- 削除対象を表示して、最終確認をするJSP -->
 <body>
-	<h1 class="headline">削除確認</h1>
+	<h1 class="headline blue-design">削除確認</h1>
 	<h2 class="center">以下のメンバーを削除します。いいですか？</h2>
 	<p style="text-align: right">${user.name}様ログイン中</p>
 	<div class="center">
@@ -24,15 +24,15 @@
 	</div>
 
 	<form
-		action="${pageContext.request.contextPath}/memberSelectDeleteConfirm"
+		action="${pageContext.request.contextPath}/draw/targetSelectDeleteConfirm"
 		method="post">
 		<p class="center">
-			<input type="hidden" name="memId" value="${target.id}"> <input
+			<input type="hidden" name="targetId" value="${target.id}"> <input
 				type="submit" value="削除">
 		</p>
 	</form>
 	<p class="center">
-		<a class="returnadmin" href="${pageContext.request.contextPath}/admin">管理ページに戻る</a>
+		<a class="returnadmin blue-design" href="${pageContext.request.contextPath}/draw/admin">管理ページに戻る</a>
 	</p>
 </body>
 </html>

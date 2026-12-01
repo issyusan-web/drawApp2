@@ -14,23 +14,16 @@
 <body>
 	<p style="text-align: right">${user.name}様ログイン中</p>
 	<div class="center">
-		<c:if test="${msg != null}">
-			<c:choose>
-				<c:when test="${fn:contains(msg, '成功')}">
-					<div class="success">
-						<h1>${msg}</h1>
-					</div>
-				</c:when>
-				<c:otherwise>
-					<div class="error">
-						<h1>${msg}</h1>
-					</div>
-				</c:otherwise>
-			</c:choose>
+		<c:if test="${not empty msg}">
+			<div class="success">
+				<h1>${msg}</h1>
+			</div>
 		</c:if>
 	</div>
+
 	<p class="center">
-		<a class="returnadmin" href="${pageContext.request.contextPath}/admin">管理ページに戻る</a>
+		<a class="returnadmin blue-design"
+			href="${pageContext.request.contextPath}/draw/admin">管理ページに戻る</a>
 	</p>
 </body>
 </html>

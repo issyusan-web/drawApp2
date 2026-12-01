@@ -36,6 +36,7 @@ public class DrawDAO extends BaseDAO {
 		return list;
 	}
 
+	//DBに情報を登録するメソッド
 	public int insert(DrawDTO dto) throws SQLException {
 		int drawId = 0;
 		String sql = "INSERT INTO draws(name,user_id) VALUES(?,?) ";
@@ -64,6 +65,20 @@ public class DrawDAO extends BaseDAO {
 			tm.commit();
 		}
 		return drawId;
+	}
+
+	//
+	public int delete(int drawId) throws SQLException {
+		int result = 0;
+		String sql = "DELETE FROM draws WHERE id = ?";
+		try (Connection conn = getConnection();
+				TransactionManager tm = new TransactionManager(conn);
+				PreparedStatement ps = conn.prepareStatement(sql);) {
+			ps.setInt(1, drawId);
+			result = ps.executeUpdate();
+			tm.commit();
+		}
+		return result;
 	}
 
 	// ログイン中のユーザーが所有するくじ引きか確認する

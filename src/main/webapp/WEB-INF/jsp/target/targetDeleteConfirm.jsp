@@ -11,18 +11,21 @@
 
 <!-- メンバーを全件削除していいか確認するJSP -->
 <body>
-	<h1 class="headline">全件削除確認</h1>
+	<h1 class="headline blue-design">全件削除確認</h1>
 	<p style="text-align: right">${user.name}様ログイン中</p>
+	
 	<h2 class="center">メンバーを全件削除します、よろしいですか？</h2>
-	<form action="${pageContext.request.contextPath}/memberDelete"
+	<form action="${pageContext.request.contextPath}/draw/allDelete"
 		method="post">
+		<input type="hidden" name="drawId" value="<c:out value='${param.drawId}'/>">
 		<p class="center">
 			<input type="submit" value="削除">
 		</p>
 	</form>
 
 	<p class="center">
-		<a class="returnadmin" href="${pageContext.request.contextPath}/admin">管理ページに戻る</a>
+		<a class="returnadmin blue-design"
+			href="${pageContext.request.contextPath}/draw/admin">管理ページに戻る</a>
 	</p>
 
 </body>

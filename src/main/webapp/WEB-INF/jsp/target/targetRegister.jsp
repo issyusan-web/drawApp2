@@ -31,9 +31,12 @@
 			</select>
 		</div>
 
-		<h2>新規にくじ引きを作成する場合は以下にくじ引き名を入力</h2>
-		<input type="text" name="drawName">
-
+		<h2 class="center">新規にくじ引きを作成する場合は以下にくじ引き名を入力</h2>
+		<div class="center">
+			<input type="text" name="drawName">
+		</div>
+		
+		<hr>
 
 		<div class="container">
 			<c:forEach var="i" begin="1" end="25" step="1">

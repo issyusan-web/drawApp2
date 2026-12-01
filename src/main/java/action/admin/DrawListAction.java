@@ -28,6 +28,7 @@ public class DrawListAction implements Action {
 		
 		//serviceの呼び出し
 		DrawService drawService = new DrawService();
+		//ユーザーIDを元に、全くじ引きを取得する
 		List<Draw> drawsList = drawService.getDrawsByUserId(userId);
 		
 		//取得した情報をリクエストスコープへ保存

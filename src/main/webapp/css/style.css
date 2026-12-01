@@ -301,3 +301,14 @@ table td {
 		opacity: 0;
 	}
 }
+
+hr {
+    width: 90%;
+    border: none;
+    border-top: 2px solid #1976D2;
+    margin: 30px auto;
+}
+
+.member-container.center {
+    justify-content: center;
+}

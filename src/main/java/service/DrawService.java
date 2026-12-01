@@ -10,6 +10,7 @@ import dto.DrawDTO;
 
 //Drawテーブルに関するserviceクラス
 public class DrawService {
+	
 	//Drawテーブルから、受け取ったuserIdが持つ、くじ引きを全て取得するメソッド
 	public List<Draw> getDrawsByUserId(int userId) throws SQLException {
 		//DAOの呼び出し
@@ -26,6 +27,7 @@ public class DrawService {
 		return draws;
 	}
 
+	//くじ引きを新規に作成するメソッド
 	public int createDraw(Draw draw) throws SQLException {
 		//DomainをDTOへ格納
 		DrawDTO dto = new DrawDTO(draw.getName(), draw.getUserId());
@@ -35,7 +37,14 @@ public class DrawService {
 		return drawId;
 
 	}
+	
+	public int deleteDraw(int drawId)throws SQLException{
+		DrawDAO dao = new DrawDAO();
+		int result = dao.delete(drawId);
+		return result;
+	}
 
+	//所有者チェックを行うメソッド
 	public boolean isDrawOwnedByUser(int drawId, int userId)
 			throws SQLException {
 		DrawDAO dao = new DrawDAO();

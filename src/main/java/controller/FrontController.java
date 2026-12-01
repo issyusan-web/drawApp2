@@ -16,7 +16,12 @@ import action.Action;
 import action.LoginAction;
 import action.LogoutAction;
 import action.admin.DrawListAction;
+import action.admin.TargetListAction;
+import action.draw.DrawDeleteAction;
+import action.target.TargetAllDeleteAction;
 import action.target.TargetRegisterAction;
+import action.target.TargetSelectDeleteAction;
+import action.target.TargetSelectDeleteConfirmAction;
 import action.user.DeleteAction;
 import action.user.EditAction;
 import action.user.EditConfirmAction;
@@ -47,8 +52,14 @@ public class FrontController extends HttpServlet {
 		actions.put("/editConfirm", new EditConfirmAction());
 		//ユーザー情報削除処理
 		actions.put("/delete", new DeleteAction());
-		//
+		//抽選対象登録処理
 		actions.put("/targetRegister", new TargetRegisterAction());
+		//抽選対象選択削除処理
+		actions.put("/targetSelectDeleteConfirm", new TargetSelectDeleteAction());
+		//抽選対象全削除処理
+		actions.put("/allDelete", new TargetAllDeleteAction());
+		//くじ引き削除処理
+		actions.put("/drawDelete",new DrawDeleteAction());
 	}
 
 	//画面遷移用メソッド
@@ -115,7 +126,30 @@ public class FrontController extends HttpServlet {
 				break;
 			//くじ引き対象登録画面を表示
 			case "/targetRegister":
+				new DrawListAction().execute(request, response);
 				nextPath = "/target/targetRegister";
+				break;
+
+			//何を削除するかを選ぶ画面を表示
+			case "/target/delete":
+				new DrawListAction().execute(request, response);
+				nextPath = "/target/delete";
+				break;
+			//くじ引き対象削除画面を表示
+			case "/target/selectDelete":
+				nextPath = new TargetListAction().execute(request, response);
+				break;
+			//くじ引き対象削除確認画面を表示
+			case "/target/targetSelectDeleteConfirm":
+				nextPath = new TargetSelectDeleteConfirmAction().execute(request, response);
+				break;
+			//くじ引き対象全削除確認画面を表示
+			case "/allDelete":
+				nextPath = "/target/targetDeleteConfirm";
+				break;
+			//くじ引き削除確認画面を表示
+			case "/drawDelete":
+				nextPath = "/draw/drawDeleteConfirm";
 				break;
 
 			//どれにも当てはまらなければ404を表示
