@@ -11,6 +11,7 @@ import dto.DrawTargetDTO;
 
 //抽選対象のテーブルに対して操作を行うDAOクラス
 public class DrawTargetDAO extends BaseDAO {
+	
 	//DBから全件取得し、各インスタンスが格納されたListを返すメソッド。
 	public List<DrawTargetDTO> selectByDrawId(int drawId) throws SQLException {
 		//取得したデータを持ったインスタンスたちを格納するList
