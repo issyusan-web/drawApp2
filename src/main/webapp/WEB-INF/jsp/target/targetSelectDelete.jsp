@@ -46,7 +46,8 @@
 							<%-- 削除対象のメンバーIDを非表示の入力欄に格納 --%>
 							<input type="hidden" name="targetId" value="${target.id}">
 							<%-- フォームを送信するための削除ボタン --%>
-							<input type="submit" value="削除">
+							<button type="submit" class="member-icon delete-icon">
+								削除</button>
 						</form>
 					</div>
 				</c:forEach>

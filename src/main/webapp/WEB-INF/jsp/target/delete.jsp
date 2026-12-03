@@ -41,26 +41,27 @@
 						<form
 							action="${pageContext.request.contextPath}/draw/target/selectDelete"
 							method="get">
-							<input type="hidden" name="drawId" value="${draw.id}"> <input
-								type="submit" value="削除">
+							<input type="hidden" name="drawId" value="${draw.id}">
+							<button type="submit" class="member-icon delete-icon">
+								削除</button>
 						</form>
 					</td>
 					<td>
 						<%--全削除へ移動 --%>
-						<form
-							action="${pageContext.request.contextPath}/draw/allDelete"
+						<form action="${pageContext.request.contextPath}/draw/allDelete"
 							method="get">
-							<input type="hidden" name="drawId" value="${draw.id}"> <input
-								type="submit" value="削除">
+							<input type="hidden" name="drawId" value="${draw.id}">
+							<button type="submit" class="member-icon delete-icon">
+								削除</button>
 						</form>
 					</td>
 					<td>
 						<%--くじ引き削除へ移動 --%>
-						<form
-							action="${pageContext.request.contextPath}/draw/drawDelete"
+						<form action="${pageContext.request.contextPath}/draw/drawDelete"
 							method="get">
-							<input type="hidden" name="drawId" value="${draw.id}"> <input
-								type="submit" value="削除">
+							<input type="hidden" name="drawId" value="${draw.id}">
+							<button type="submit" class="member-icon delete-icon">
+								削除</button>
 						</form>
 					</td>
 				</tr>

@@ -15,13 +15,17 @@ import javax.servlet.http.HttpSession;
 import action.Action;
 import action.LoginAction;
 import action.LogoutAction;
+import action.admin.AdminUserEditAction;
 import action.admin.DrawListAction;
-import action.admin.TargetListAction;
+import action.admin.UserListAction;
 import action.draw.DrawDeleteAction;
+import action.draw.DrawInitializeAction;
+import action.draw.RandomAction;
 import action.target.TargetAllDeleteAction;
 import action.target.TargetRegisterAction;
 import action.target.TargetSelectDeleteAction;
 import action.target.TargetSelectDeleteConfirmAction;
+import action.target.TargetSelectDeleteExecuteAction;
 import action.user.DeleteAction;
 import action.user.EditAction;
 import action.user.EditConfirmAction;
@@ -55,11 +59,15 @@ public class FrontController extends HttpServlet {
 		//抽選対象登録処理
 		actions.put("/targetRegister", new TargetRegisterAction());
 		//抽選対象選択削除処理
-		actions.put("/targetSelectDeleteConfirm", new TargetSelectDeleteAction());
+		actions.put("/targetSelectDeleteConfirm", new TargetSelectDeleteExecuteAction());
 		//抽選対象全削除処理
 		actions.put("/allDelete", new TargetAllDeleteAction());
 		//くじ引き削除処理
-		actions.put("/drawDelete",new DrawDeleteAction());
+		actions.put("/drawDelete", new DrawDeleteAction());
+		// 抽選処理
+		actions.put("/random", new RandomAction());
+		//
+		//actions.put("/adminUserEdit", new );
 	}
 
 	//画面遷移用メソッド
@@ -95,7 +103,7 @@ public class FrontController extends HttpServlet {
 			//pathInfoの中身を判定後、遷移先のパスを格納
 			switch (pathInfo) {
 
-			//トップ画面を表示
+			//アプリ説明画面を表示
 			case "/about":
 				nextPath = "/about";
 				break;
@@ -108,11 +116,16 @@ public class FrontController extends HttpServlet {
 				new DrawListAction().execute(request, response);
 				nextPath = "/admin";
 				break;
+			//抽選ページを表示
+			case "/home":
+				nextPath = new DrawInitializeAction().execute(request, response);
+				break;
+
 			//ログイン画面を表示
 			case "/login":
 				nextPath = "/login";
 				break;
-			//新規登録画面を表示
+			//ユーザー新規登録画面を表示
 			case "/register":
 				nextPath = "/user/register";
 				break;
@@ -135,10 +148,10 @@ public class FrontController extends HttpServlet {
 				new DrawListAction().execute(request, response);
 				nextPath = "/target/delete";
 				break;
-			//くじ引き対象削除画面を表示
+				//削除対象者の選択画面を表示
 			case "/target/selectDelete":
-				nextPath = new TargetListAction().execute(request, response);
-				break;
+			    nextPath = new TargetSelectDeleteAction().execute(request, response);
+			    break;
 			//くじ引き対象削除確認画面を表示
 			case "/target/targetSelectDeleteConfirm":
 				nextPath = new TargetSelectDeleteConfirmAction().execute(request, response);
@@ -150,6 +163,16 @@ public class FrontController extends HttpServlet {
 			//くじ引き削除確認画面を表示
 			case "/drawDelete":
 				nextPath = "/draw/drawDeleteConfirm";
+				break;
+
+			//管理者用・ユーザー一覧画面を表示
+			case "/userList":
+				new UserListAction().execute(request, response);
+				nextPath = "/admin/userAll";
+				break;
+			//管理者用・ユーザー編集画面を表示
+			case "/adminUserEdit":
+				nextPath = new AdminUserEditAction().execute(request, response);
 				break;
 
 			//どれにも当てはまらなければ404を表示

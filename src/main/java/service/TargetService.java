@@ -67,10 +67,21 @@ public class TargetService {
 	}
 
 	//抽選対象情報をすべて削除するメソッドを呼び出す
-	public int deleteAllTargets(int drawId) throws SQLException{
+	public int deleteAllTargets(int drawId) throws SQLException {
 		DrawTargetDAO dao = new DrawTargetDAO();
 		//DAOのdeleteAllメソッドを呼び出して、成功件数を返す。
 		int result = dao.deleteAll(drawId);
 		return result;
+	}
+
+	// 0からListの要素数-1までのランダムな整数を生成
+	public DrawTarget randomChoice(List<DrawTarget> targets) {
+		if (targets == null || targets.isEmpty()) {
+			return null; // 空リストなら何もしない
+		}
+		//Listの要素の数、ランダムな整数を生成
+		int random = (int) (Math.random() * targets.size());
+		//Listから要素を削除し、その削除された要素を返す。
+		return targets.remove(random);
 	}
 }

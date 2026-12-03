@@ -21,8 +21,8 @@
 	<h2>～己の順番を待ちわびし者達～</h2>
 	<!-- DBに登録されてるメンバーを表示 -->
 	<div class="member-container">
-		<c:forEach var="member" items="${memberList}">
-			<div class="member-icon">${member.name}さん</div>
+		<c:forEach var="target" items="${targetsList}">
+			<div class="member-icon">${target.name}さん</div>
 		</c:forEach>
 	</div>
 
@@ -31,44 +31,51 @@
 	<!-- 抽選で選ばれたメンバーを表示 -->
 	<div>
 		<c:choose>
-			<c:when test="${not empty choiceMember}">
+			<c:when test="${not empty choiceTarget}">
 				<div class="choice-center">
-					<div class="member-choice">${choiceMember.name}さん</div>
+					<div class="member-choice">${choiceTarget.name}さん</div>
 				</div>
 			</c:when>
 			<c:otherwise>
 				<c:if test="${not empty choiceError}">
-					<div style="color: red;">
-						<p>${choiceError}</p>
+					<div class="center" style="color: red;">
+						<h1>${choiceError}</h1>
 					</div>
 				</c:if>
 			</c:otherwise>
 		</c:choose>
 	</div>
 
-	<p class="center">
-		<!-- ランダムコントローラーへ飛ぶ -->
-		<a href="${pageContext.request.contextPath}/randomController"><img
-			src="${pageContext.request.contextPath}/img/Choice.png" alt="抽選する"></a>
-		<!-- リセットコントローラーへ飛ぶ -->
-		<a href="${pageContext.request.contextPath}/memberSelectAllController"><img
-			src="${pageContext.request.contextPath}/img/Reset.png" alt="リセット"></a>
-	</p>
-
-	<p class="center">✨管理ページで「己の順番を待ちわびし者達」に追加、削除ができるよ✨</p>
 	<div class="center">
-		<form action="${pageContext.request.contextPath}/admin" method="get">
-			<input type="submit" value="管理ページへ">
+		<!-- 抽選処理 -->
+		<form action="${pageContext.request.contextPath}/draw/random"
+			method="post">
+			<input type="image"
+				src="${pageContext.request.contextPath}/img/Choice.png" alt="抽選する">
+		</form>
+
+		<!-- リセット処理 -->
+		<form action="${pageContext.request.contextPath}/draw/home"
+			method="get">
+			<input type="hidden" name="drawId" value="${sessionScope.drawId}">
+			<input type="image"
+				src="${pageContext.request.contextPath}/img/Reset.png" alt="リセット">
 		</form>
 	</div>
+
+	<p class="center">✨管理ページで「己の順番を待ちわびし者達」に追加、削除ができるよ✨</p>
+	<p class="center">
+		<a class="returnadmin blue-design"
+			href="${pageContext.request.contextPath}/draw/admin">管理ページに戻る</a>
+	</p>
 
 	<hr>
 
 	<!-- 抽選が終わったメンバーを表示 -->
 	<h2>～終わって解放されし者達～</h2>
 	<div class="finished-area">
-		<c:if test="${not empty finishedMemberList}">
-			<c:forEach var="end" items="${finishedMemberList}">
+		<c:if test="${not empty finishedTargetList}">
+			<c:forEach var="end" items="${finishedTargetList}">
 				<div class="finished-mover">${end.name}さん</div>
 			</c:forEach>
 		</c:if>
@@ -76,7 +83,7 @@
 
 
 	<!-- クラッカー用 -->
-	<c:if test="${not empty choiceMember}">
+	<c:if test="${not empty choiceTarget}">
 		<script src="${pageContext.request.contextPath}/js/confetti.js"></script>
 	</c:if>
 

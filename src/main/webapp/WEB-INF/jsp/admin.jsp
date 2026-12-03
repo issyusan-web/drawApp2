@@ -13,21 +13,33 @@
 <body>
 	<h1 class="headline blue-design">管理ページ</h1>
 	<p style="text-align: right">${user.name}様ログイン中</p>
+	<c:if test="${not empty msg}">
+		<div class="error">
+			<h1>${msg}</h1>
+		</div>
+	</c:if>
 
 	<div class="member-container center">
 		<c:forEach var="draw" items="${drawsList}">
-			<div class="member-icon">${draw.name}</div>
+			<form action="${pageContext.request.contextPath}/draw/home"
+				method="get">
+				<input type="hidden" name="drawId" value="${draw.id}">
+				<button type="submit" class="member-icon">
+					<c:out value="${draw.name}" />
+				</button>
+			</form>
 		</c:forEach>
 	</div>
-	
+
 	<hr>
-	
+
 	<p class="center">
 		<a href="${pageContext.request.contextPath}/draw/targetRegister"><img
-			src="${pageContext.request.contextPath}/img/TargetRegist.png" alt="抽選対象登録"></a>
-			
-		<a href="${pageContext.request.contextPath}/draw/target/delete"><img
-			src="${pageContext.request.contextPath}/img/TargetDelete.png" alt="抽選対象削除"></a>
+			src="${pageContext.request.contextPath}/img/TargetRegist.png"
+			alt="抽選対象登録"></a> <a
+			href="${pageContext.request.contextPath}/draw/target/delete"><img
+			src="${pageContext.request.contextPath}/img/TargetDelete.png"
+			alt="抽選対象削除"></a>
 	</p>
 	<!-- authの値が 0なら一般ユーザー、1なら管理者 -->
 	<c:choose>
@@ -40,17 +52,11 @@
 		</c:when>
 		<c:otherwise>
 			<p class="center">
-				<a href="${pageContext.request.contextPath}/userList"><img
+				<a href="${pageContext.request.contextPath}/draw/userList"><img
 					src="${pageContext.request.contextPath}/img/List.png" alt="一覧"></a>
 			</p>
 		</c:otherwise>
 	</c:choose>
-
-	<p class="center">
-		<a href="${pageContext.request.contextPath}/memberSelectAllController"><img
-			class="home" src="${pageContext.request.contextPath}/img/Home2.png"
-			alt="ホームに戻る"></a>
-	</p>
 
 	<form action="${pageContext.request.contextPath}/draw/logout"
 		method="post" style="text-align: right">

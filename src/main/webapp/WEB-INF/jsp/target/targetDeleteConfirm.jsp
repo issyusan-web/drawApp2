@@ -13,13 +13,14 @@
 <body>
 	<h1 class="headline blue-design">全件削除確認</h1>
 	<p style="text-align: right">${user.name}様ログイン中</p>
-	
+
 	<h2 class="center">メンバーを全件削除します、よろしいですか？</h2>
 	<form action="${pageContext.request.contextPath}/draw/allDelete"
 		method="post">
-		<input type="hidden" name="drawId" value="<c:out value='${param.drawId}'/>">
+		<input type="hidden" name="drawId"
+			value="<c:out value='${param.drawId}'/>">
 		<p class="center">
-			<input type="submit" value="削除">
+			<button type="submit" class="member-icon delete-icon">削除</button>
 		</p>
 	</form>
 

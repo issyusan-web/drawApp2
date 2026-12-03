@@ -1,6 +1,7 @@
 package service;
 
 import java.sql.SQLException;
+import java.util.List;
 
 import dao.UserDAO;
 import domain.User;
@@ -53,25 +54,24 @@ public class UserService {
 		//実行結果によって返す値を変える
 		return result == 1;
 	}
-	
+
 	// ユーザー情報変更時のログインID重複チェック
 	public boolean isLoginIdAvailableForUpdate(int id, String loginId) throws SQLException {
-	    UserDAO userDAO = new UserDAO();
-	    UserDTO userDTO = userDAO.selectByLoginId(loginId);
+		UserDAO userDAO = new UserDAO();
+		UserDTO userDTO = userDAO.selectByLoginId(loginId);
 
-	    // 入力されたログインIDが使われていない場合
-	    if (userDTO == null) {
-	        return true;
-	    }
-	    // 入力されたログインIDが自分自身のものである場合
-	    if (userDTO.getId() == id) {
-	        return true;
-	    }
-	    // 入力されたログインIDが他のユーザーに使われている場合
-	    return false;
+		// 入力されたログインIDが使われていない場合
+		if (userDTO == null) {
+			return true;
+		}
+		// 入力されたログインIDが自分自身のものである場合
+		if (userDTO.getId() == id) {
+			return true;
+		}
+		// 入力されたログインIDが他のユーザーに使われている場合
+		return false;
 	}
 
-	
 	//ユーザー情報を変更するメソッド
 	public boolean updateUser(User user) throws SQLException {
 		//受け取ったドメインをDTOへ保存
@@ -82,7 +82,7 @@ public class UserService {
 		//実行結果によって返す値を変える
 		return result == 1;
 	}
-	
+
 	//ユーザー情報を削除するメソッド
 	public boolean deleteUser(int id) throws SQLException {
 		// 削除したいユーザーIDをDAOに渡す
@@ -91,6 +91,20 @@ public class UserService {
 		int result = userDAO.delete(id);
 		//実行結果によって返す値を変える
 		return result == 1;
+	}
+
+	//全ユーザー取得
+	public List<UserDTO> getAllUsers() throws SQLException{
+		UserDAO dao = new UserDAO();
+		List<UserDTO> userList = dao.selectAll();
+		return userList;
+	}
+
+	//ID指定でユーザー取得
+	public UserDTO findById(int id) throws SQLException{
+		UserDAO dao = new UserDAO();
+		UserDTO dto = dao.selectById(id);
+		return dto;
 	}
 
 }

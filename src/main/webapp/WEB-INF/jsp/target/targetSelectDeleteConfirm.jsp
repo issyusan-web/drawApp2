@@ -27,12 +27,13 @@
 		action="${pageContext.request.contextPath}/draw/targetSelectDeleteConfirm"
 		method="post">
 		<p class="center">
-			<input type="hidden" name="targetId" value="${target.id}"> <input
-				type="submit" value="削除">
+			<input type="hidden" name="targetId" value="${target.id}">
+			<button type="submit" class="member-icon delete-icon">削除</button>
 		</p>
 	</form>
 	<p class="center">
-		<a class="returnadmin blue-design" href="${pageContext.request.contextPath}/draw/admin">管理ページに戻る</a>
+		<a class="returnadmin blue-design"
+			href="${pageContext.request.contextPath}/draw/admin">管理ページに戻る</a>
 	</p>
 </body>
 </html>

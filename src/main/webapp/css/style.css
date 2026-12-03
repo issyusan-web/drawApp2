@@ -1,9 +1,11 @@
 @charset "UTF-8";
 
-/* 画像全般に対して */
-img {
+/* 画像全般と画像ボタンに対して */
+img,
+input[type="image"] {
 	/* 横幅を指定 */
 	width: 200px;
+
 	/* 縦横比を自動で維持 */
 	height: auto;
 }
@@ -220,6 +222,7 @@ table td {
 	display: flex;
 	justify-content: center;
 	align-items: center;
+	margin-bottom: 30px;
 }
 
 /* ==== 終了メンバーの浮遊アニメーション ==== */
@@ -303,12 +306,40 @@ table td {
 }
 
 hr {
-    width: 90%;
-    border: none;
-    border-top: 2px solid #1976D2;
-    margin: 30px auto;
+	width: 90%;
+	border: none;
+	border-top: 2px solid #1976D2;
+	margin: 30px auto;
 }
 
 .member-container.center {
-    justify-content: center;
+	justify-content: center;
+}
+
+/* くじ引き選択ボタン */
+button.member-icon {
+	font-family: inherit;
+	font-size: inherit;
+	cursor: pointer;
+	transition: transform 0.2s ease;
+}
+
+/* マウスを乗せた時に拡大 */
+button.member-icon:hover {
+	transform: scale(1.1);
+}
+
+/* 削除ボタン専用の赤色デザイン */
+.member-icon.delete-icon {
+	--blue: #D32F2F;
+}
+
+/* 画像を使用したsubmitボタン */
+input[type="image"] {
+	cursor: pointer;
+	transition: transform 0.2s ease;
+}
+
+input[type="image"]:hover {
+	transform: scale(1.1);
 }
