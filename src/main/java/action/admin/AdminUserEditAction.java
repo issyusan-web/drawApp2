@@ -6,41 +6,60 @@ import java.sql.SQLException;
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 
 import action.Action;
-import dto.UserDTO;
+import domain.User;
 import service.UserService;
 
+//管理者用のユーザー編集画面を表示するクラス
 public class AdminUserEditAction implements Action {
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException, SQLException {
 		request.setCharacterEncoding("UTF-8");
 
-		//任意のユーザーのIDを取得
-		String userIdStr = request.getParameter("userId");
-		if (userIdStr == null || !userIdStr.matches("\\d+")) {
-			request.setAttribute("errorMsg", "不正なリクエストです。");
-			return "/userList";
+		//管理者権限のチェック
+		HttpSession session = request.getSession(false);
+		User user = (User) session.getAttribute("user");
+
+		if (user.getAuth() != 1) {
+			response.sendError(HttpServletResponse.SC_FORBIDDEN);
+			return null;
 		}
-		int userId=0;
+
+		//編集対象のユーザーIDを取得
+		String userIdStr = request.getParameter("userId");
+		int userId = 0;
+		//ユーザーIDの数値変換
 		try {
 			userId = Integer.parseInt(userIdStr);
-		}catch (NumberFormatException e) {
+		} catch (NumberFormatException e) {
 			request.setAttribute("errorMsg", "指定されたユーザーは利用できません。");
-			return "/userList";
+			new UserListAction().execute(request, response);
+			return "/admin/userAll";
 		}
 
 		// DBから対象ユーザー情報を取得
 		UserService userService = new UserService();
-		UserDTO dto = userService.findById(userId);
+		User targetUser = userService.findById(userId);
 
-		if (dto == null) {
+		//対象ユーザーが存在しない場合
+		if (targetUser == null) {
 			request.setAttribute("errorMsg", "ユーザー情報が取得できませんでした。");
-			return "/userList";
+			new UserListAction().execute(request, response);
+			return "/admin/userAll";
 		}
-		
-		request.setAttribute("targetUser", dto);
+
+		//管理者ユーザーの編集を禁止
+		if (targetUser.getAuth() == 1) {
+			request.setAttribute("errorMsg", "管理者ユーザーは編集できません。");
+			new UserListAction().execute(request, response);
+			return "/admin/userAll";
+		}
+
+		//編集対象のユーザー情報をリクエストスコープに格納
+		request.setAttribute("targetUser", targetUser);
 		return "/admin/adminUserEdit";
 	}
 

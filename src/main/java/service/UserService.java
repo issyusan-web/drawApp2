@@ -1,6 +1,7 @@
 package service;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 import dao.UserDAO;
@@ -30,18 +31,13 @@ public class UserService {
 		return null;
 	}
 
-	//新規にユーザーを登録するため、DB にユーザーが既に存在するかチェックメソッド
+	//新規ユーザー登録時のログインID重複チェック
 	public boolean isLoginIdAvailable(String loginId) throws SQLException {
 		UserDAO userDAO = new UserDAO();
 		UserDTO userDTO = userDAO.selectByLoginId(loginId);
 
-		// ユーザーが存在しない場合→登録内容確認画面に画面遷移させる 
-		if (userDTO == null) {
-			return true;
-		} else {
-			// 既に存在する場合 
-			return false;
-		}
+		//ログインIDが使用されていなければtrueを返す
+		return userDTO == null;
 	}
 
 	//新規ユーザー登録を実行するメソッド
@@ -94,17 +90,33 @@ public class UserService {
 	}
 
 	//全ユーザー取得
-	public List<UserDTO> getAllUsers() throws SQLException{
+	public List<User> getAllUsers() throws SQLException {
 		UserDAO dao = new UserDAO();
-		List<UserDTO> userList = dao.selectAll();
+		List<UserDTO> dtoList = dao.selectAll();
+		List<User> userList = new ArrayList<>();
+
+		//DTOからDomainへ変換
+		for (UserDTO dto : dtoList) {
+			User user = new User(dto.getId(), dto.getLoginId(),
+					dto.getPassword(), dto.getName());
+			user.setAuth(dto.getAuth());
+			userList.add(user);
+		}
 		return userList;
 	}
 
 	//ID指定でユーザー取得
-	public UserDTO findById(int id) throws SQLException{
+	public User findById(int id) throws SQLException {
 		UserDAO dao = new UserDAO();
 		UserDTO dto = dao.selectById(id);
-		return dto;
+		//対象ユーザーが存在しない場合
+		if (dto == null) {
+			return null;
+		}
+		//DTOからDomainへ変換
+		User user = new User(dto.getId(), dto.getLoginId(),
+				dto.getPassword(), dto.getName());
+		user.setAuth(dto.getAuth());
+		return user;
 	}
-
 }

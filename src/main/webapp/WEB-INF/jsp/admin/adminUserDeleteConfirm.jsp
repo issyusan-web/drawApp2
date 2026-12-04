@@ -11,7 +11,7 @@
 </head>
 
 <body>
-	<h1 class="headline">会員情報削除確認画面</h1>
+	<h1 class="headline blue-design">ユーザー情報削除確認画面</h1>
 	<p style="text-align: right">${user.name}様ログイン中</p>
 	<h2 class="center">下記の内容でよろしければ、削除ボタンを押してください。</h2>
 	<!-- 削除失敗時のエラーメッセージ表示 -->
@@ -20,31 +20,35 @@
 			<p>${deleteError}</p>
 		</div>
 	</c:if>
-	<form action="${pageContext.request.contextPath}/UserDeleteController"
+	<%-- 削除対象のユーザー情報を表示し、削除リクエストを送信するフォーム --%>
+	<form
+		action="${pageContext.request.contextPath}/draw/adminUserDeleteConfirm"
 		method="post">
 		<div class="center">
 			<table border="1">
 				<tr>
 					<th>ユーザーID</th>
-					<td>${target.loginId}</td>
+					<td>${targetUser.loginId}</td>
 				</tr>
 				<tr>
 					<th>お名前</th>
-					<td>${target.name}</td>
+					<td>${targetUser.name}</td>
 				</tr>
 				<tr>
 					<th>パスワード</th>
-					<td>${target.password}</td>
+					<td>${targetUser.password}</td>
 				</tr>
 			</table>
 		</div>
 		<p class="center">
-			<input type="hidden" name="userId" value="${target.id}"> <input
-				type="submit" value="削除する">
+			<%-- 削除対象のユーザーIDを送信 --%>
+			<input type="hidden" name="userId" value="${targetUser.id}">
+			<button type="submit" class="member-icon delete-icon">削除</button>
 		</p>
 	</form>
 	<p class="center">
-		<a class="returnadmin" href="${pageContext.request.contextPath}/admin">管理ページに戻る</a>
+		<a class="returnadmin blue-design"
+			href="${pageContext.request.contextPath}/draw/admin">管理ページに戻る</a>
 	</p>
 </body>
 

@@ -15,7 +15,11 @@ import javax.servlet.http.HttpSession;
 import action.Action;
 import action.LoginAction;
 import action.LogoutAction;
+import action.admin.AdminUserDeleteAction;
+import action.admin.AdminUserDeleteExecuteAction;
 import action.admin.AdminUserEditAction;
+import action.admin.AdminUserEditConfirmAction;
+import action.admin.AdminUserEditExecuteAction;
 import action.admin.DrawListAction;
 import action.admin.UserListAction;
 import action.draw.DrawDeleteAction;
@@ -64,10 +68,14 @@ public class FrontController extends HttpServlet {
 		actions.put("/allDelete", new TargetAllDeleteAction());
 		//くじ引き削除処理
 		actions.put("/drawDelete", new DrawDeleteAction());
-		// 抽選処理
+		//抽選処理
 		actions.put("/random", new RandomAction());
-		//
-		//actions.put("/adminUserEdit", new );
+		//管理者用・ユーザー情報編集内容の確認処理
+		actions.put("/adminUserEdit", new AdminUserEditConfirmAction());
+		//管理者用・ユーザー情報更新実行処理
+		actions.put("/adminUserEditConfirm", new AdminUserEditExecuteAction());
+		//管理者用・ユーザー情報削除実行処理
+		actions.put("/adminUserDeleteConfirm", new AdminUserDeleteExecuteAction());
 	}
 
 	//画面遷移用メソッド
@@ -148,10 +156,10 @@ public class FrontController extends HttpServlet {
 				new DrawListAction().execute(request, response);
 				nextPath = "/target/delete";
 				break;
-				//削除対象者の選択画面を表示
+			//削除対象者の選択画面を表示
 			case "/target/selectDelete":
-			    nextPath = new TargetSelectDeleteAction().execute(request, response);
-			    break;
+				nextPath = new TargetSelectDeleteAction().execute(request, response);
+				break;
 			//くじ引き対象削除確認画面を表示
 			case "/target/targetSelectDeleteConfirm":
 				nextPath = new TargetSelectDeleteConfirmAction().execute(request, response);
@@ -168,11 +176,19 @@ public class FrontController extends HttpServlet {
 			//管理者用・ユーザー一覧画面を表示
 			case "/userList":
 				new UserListAction().execute(request, response);
+				//権限エラーなどでレスポンスが確定している場合は処理を終了
+				if (response.isCommitted()) {
+					return;
+				}
 				nextPath = "/admin/userAll";
 				break;
 			//管理者用・ユーザー編集画面を表示
 			case "/adminUserEdit":
 				nextPath = new AdminUserEditAction().execute(request, response);
+				break;
+			//管理者用・ユーザー削除確認画面を表示
+			case "/adminUserDelete":
+				nextPath = new AdminUserDeleteAction().execute(request, response);
 				break;
 
 			//どれにも当てはまらなければ404を表示
@@ -182,6 +198,11 @@ public class FrontController extends HttpServlet {
 			}
 		} catch (Exception e) {
 			handleException(request, response, e);
+			return;
+		}
+
+		//遷移先が指定されていない場合は処理を終了
+		if (nextPath == null) {
 			return;
 		}
 

@@ -8,13 +8,17 @@
 <title>変更完了画面</title>
 <%@ include file="/WEB-INF/jsp/common/header.jsp"%>
 </head>
-<!-- 管理者用会員情報変更完了画面 -->
+<!-- 管理者用ユーザー情報変更完了画面 -->
 <body>
-	<h1 class="headline">変更完了</h1>
+	<h1 class="headline blue-design">変更完了</h1>
 	<p style="text-align: right">${user.name}様ログイン中</p>
-	<h2 class="center">${targetName}さんの登録内容の変更が完了しました</h2>
+	<h2 class="center">
+		<c:out value="${targetName}" />
+		さんの登録内容の変更が完了しました
+	</h2>
 	<p class="center">
-		<a class="returnadmin" href="${pageContext.request.contextPath}/admin">管理ページに戻る</a>
+		<a class="returnadmin blue-design"
+			href="${pageContext.request.contextPath}/draw/admin">管理ページに戻る</a>
 	</p>
 </body>
 </html>

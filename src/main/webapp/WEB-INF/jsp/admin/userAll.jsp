@@ -35,10 +35,12 @@
 				<th>ユーザー編集</th>
 				<th>ユーザー削除</th>
 			</tr>
+			<%-- ユーザー一覧を表示 --%>
 			<c:forEach var="u" items="${userList}">
 				<tr>
 					<td>${u.id}</td>
 					<td>${u.loginId}</td>
+					<%-- パスワードの表示・非表示を切り替える --%>
 					<td><input type="password" class="passwordField"
 						value="${u.password}" readonly>
 						<button type="button" onclick="togglePassword(this)">表示</button></td>
@@ -46,21 +48,33 @@
 					<td>${u.auth}</td>
 
 					<td>
-						<form
-							action="${pageContext.request.contextPath}/draw/adminUserEdit"
-							method="get">
-							<input type="hidden" name="userId" value="${u.id}"> <input
-								type="submit" value="編集">
-						</form>
+						<%-- 管理者ユーザーは編集不可とし、一般ユーザーのみ編集ボタンを表示 --%> <c:choose>
+							<c:when test="${u.auth == 1}">編集不可</c:when>
+							<c:otherwise>
+								<%-- 選択したユーザーのIDを送信し、編集画面へ遷移 --%>
+								<form
+									action="${pageContext.request.contextPath}/draw/adminUserEdit"
+									method="get">
+									<input type="hidden" name="userId" value="${u.id}">
+									<button type="submit" class="member-icon">編集</button>
+								</form>
+							</c:otherwise>
+						</c:choose>
 					</td>
 
 					<td>
-						<form
-							action="${pageContext.request.contextPath}/UserDeleteController"
-							method="get">
-							<input type="hidden" name="userId" value="${u.id}">
-							<button type="submit" class="member-icon delete-icon">削除</button>
-						</form>
+						<%-- 管理者ユーザーは削除不可とし、一般ユーザーのみ削除ボタンを表示 --%> <c:choose>
+							<c:when test="${u.auth == 1}">削除不可</c:when>
+							<c:otherwise>
+								<%-- 選択したユーザーのIDを送信し、削除確認画面へ遷移 --%>
+								<form
+									action="${pageContext.request.contextPath}/draw/adminUserDelete"
+									method="get">
+									<input type="hidden" name="userId" value="${u.id}">
+									<button type="submit" class="member-icon delete-icon">削除</button>
+								</form>
+							</c:otherwise>
+						</c:choose>
 					</td>
 				</tr>
 			</c:forEach>

@@ -9,40 +9,46 @@
 <title>変更確認画面</title>
 <%@ include file="/WEB-INF/jsp/common/header.jsp"%>
 </head>
-<!-- 管理者用会員情報変更確認画面 -->
+<!-- 管理者用ユーザー情報変更確認画面 -->
 <body>
-	<h1 class="headline">変更内容確認</h1>
+	<h1 class="headline blue-design">変更内容確認</h1>
 	<p style="text-align: right">${user.name}様ログイン中</p>
 	<h2 class="center">下記の内容でよろしければ、変更ボタンを押してください。</h2>
+	<%-- 変更内容を表示し、確定した編集内容を送信するフォーム --%>
 	<form
-		action="${pageContext.request.contextPath}/UserEditConfirmController"
+		action="${pageContext.request.contextPath}/draw/adminUserEditConfirm"
 		method="post">
 		<div class="center">
 			<table border="1">
 				<tr>
-					<th>ユーザーID</th>
+					<th>ログインID</th>
 					<td><input type="hidden" name="userEditLoginId"
-						value="${userEditLoginId}">${userEditLoginId}</td>
+						value="<c:out value='${userEditLoginId}'/>"> <c:out
+							value="${userEditLoginId}" /></td>
 				</tr>
 				<tr>
 					<th>パスワード</th>
 					<td><input type="hidden" name="userEditPassword"
-						value="${userEditPassword}">${userEditPassword}</td>
+						value="<c:out value='${userEditPassword}'/>"> <c:out
+							value="${userEditPassword}" /></td>
 				</tr>
 				<tr>
 					<th>お名前</th>
 					<td><input type="hidden" name="userEditName"
-						value="${userEditName}">${userEditName}</td>
+						value="<c:out value='${userEditName}'/>"> <c:out
+							value="${userEditName}" /></td>
 				</tr>
 			</table>
 		</div>
 		<p class="center">
-			<input type="hidden" name="editId" value="${editId}"> <input
-				type="submit" value="変更する">
+			<%-- 編集対象のユーザーIDを送信 --%>
+			<input type="hidden" name="editId" value="${editId}">
+			<button type="submit" class="member-icon">変更する</button>
 		</p>
 	</form>
 	<p class="center">
-		<a class="returnadmin" href="${pageContext.request.contextPath}/admin">管理ページに戻る</a>
+		<a class="returnadmin blue-design"
+			href="${pageContext.request.contextPath}/draw/admin">管理ページに戻る</a>
 	</p>
 </body>
 

@@ -23,7 +23,7 @@ public class UserDAO extends BaseDAO {
 			// 引数で受け取った変数 loginId で検索
 			ps.setString(1, loginId);
 
-			////SQLの実行
+			//SQLの実行
 			try (ResultSet rs = ps.executeQuery()) {
 
 				// 検索にヒットしたデータがあれば DTO に格納
@@ -104,17 +104,17 @@ public class UserDAO extends BaseDAO {
 
 	//全てのユーザー情報を取得するメソッド
 	public List<UserDTO> selectAll() throws SQLException {
-		List<UserDTO> userList = new ArrayList<UserDTO>();
-		UserDTO dto = null;
+		List<UserDTO> userList = new ArrayList<>();
 		String sql = "SELECT id,login_id,password,name,auth FROM users ORDER BY id";
 
-		// データベースへ接続
+		//DBに接続、SQL文の準備・実行
 		try (Connection conn = getConnection();
 				PreparedStatement ps = conn.prepareStatement(sql);
 				ResultSet rs = ps.executeQuery();) {
 
+			//取得したユーザー情報をDTOに格納し、リストに追加
 			while (rs.next()) {
-				dto = new UserDTO();
+				UserDTO dto = new UserDTO();
 				dto.setId(rs.getInt("id"));
 				dto.setLoginId(rs.getString("login_id"));
 				dto.setPassword(rs.getString("password"));
@@ -126,15 +126,19 @@ public class UserDAO extends BaseDAO {
 		return userList;
 	}
 
-	//IDを元に１人分のユーザー情報を取得する
+	//IDを元に１人分のユーザー情報を取得するメソッド
 	public UserDTO selectById(int id) throws SQLException {
 		UserDTO dto = null;
 		String sql = "SELECT id,login_id,password,name,auth FROM users WHERE id = ?";
+		
+		//DBに接続、SQL文の準備
 		try (Connection conn = getConnection();
 				PreparedStatement ps = conn.prepareStatement(sql);) {
 			ps.setInt(1, id);
 
+			//SQLの実行
 			try (ResultSet rs = ps.executeQuery();) {
+				//対象ユーザーが存在する場合はDTOに格納
 				if (rs.next()) {
 					dto = new UserDTO();
 					dto.setId(rs.getInt("id"));

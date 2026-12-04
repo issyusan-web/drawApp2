@@ -17,6 +17,13 @@ public class User {
 		this.name = name;
 	}
 
+	public User(int id, String loginId, String password, String name) {
+		this.id = id;
+		this.loginId = loginId;
+		this.password = password;
+		this.name = name;
+	}
+
 	public User(int id, String loginId, String password, String name, int auth) {
 		this.id = id;
 		this.loginId = loginId;

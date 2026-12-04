@@ -5,10 +5,10 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>会員情報編集画面</title>
+<title>ユーザー情報編集画面</title>
 <%@ include file="/WEB-INF/jsp/common/header.jsp"%>
 </head>
-<!-- 管理者用会員情報編集画面 -->
+<!-- 管理者用ユーザー情報編集画面 -->
 <body>
 	<h1 class="headline blue-design">ユーザー情報編集画面</h1>
 	<p style="text-align: right">${user.name}様ログイン中</p>
@@ -27,28 +27,30 @@
 		</div>
 	</c:if>
 	<h2 class="center">変更内容入力</h2>
+	<%-- 編集対象のユーザー情報を表示し、変更内容を送信するフォーム --%>
 	<form action="${pageContext.request.contextPath}/draw/adminUserEdit"
 		method="post">
 		<div class="center">
 			<table border="1">
 				<tr>
-					<th>ユーザーID</th>
+					<th>ログインID</th>
 					<td><input type="text" name="editLoginId"
-						value="${targetUser.loginId}"></td>
+						value="<c:out value='${targetUser.loginId}'/>"></td>
 				</tr>
 				<tr>
 					<th>パスワード</th>
 					<td><input type="text" name="editPassword"
-						value="${targetUser.password}"></td>
+						value="<c:out value='${targetUser.password}'/>"></td>
 				</tr>
 				<tr>
 					<th>お名前</th>
 					<td><input type="text" name="editName"
-						value="${targetUser.name}"></td>
+						value="<c:out value='${targetUser.name}'/>"></td>
 				</tr>
 			</table>
 		</div>
 		<p class="center">
+			<%-- 編集対象のユーザーIDを送信 --%>
 			<input type="hidden" name="editId" value="${targetUser.id}">
 			<input type="submit" class="returnadmin blue-design"
 				value="変更する（確認画面へ）">
