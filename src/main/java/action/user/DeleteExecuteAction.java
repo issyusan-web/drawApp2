@@ -13,7 +13,7 @@ import domain.User;
 import service.UserService;
 
 //ユーザーを削除するクラス
-public class DeleteAction implements Action {
+public class DeleteExecuteAction implements Action {
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException, SQLException {

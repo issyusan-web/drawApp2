@@ -1,4 +1,4 @@
-package action.admin;
+package action.draw;
 
 import java.io.IOException;
 import java.sql.SQLException;

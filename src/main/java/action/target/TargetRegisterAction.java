@@ -12,7 +12,7 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
 import action.Action;
-import action.admin.DrawListAction;
+import action.draw.DrawListAction;
 import domain.Draw;
 import domain.DrawTarget;
 import domain.User;

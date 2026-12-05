@@ -10,17 +10,17 @@ import javax.servlet.http.HttpSession;
 //ログアウトリクエストを処理するクラス
 public class LogoutAction implements Action {
 
-	//ログアウトのリンクが押された際に呼ばれるメソッド。
-	// セッションを破棄し、アプリ説明画面を表示する。
+	//セッションを破棄し、アプリ説明画面へリダイレクトするメソッド
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		// セッションオブジェクト取得（無ければnull）
 		HttpSession session = request.getSession(false);
-		// セッションが存在すれば破棄し、アプリ説明画面にリダイレクトする。
+		//セッションが存在する場合は破棄する
 		if (session != null) {
 			session.invalidate();
 		}
+		//アプリ説明画面へリダイレクトする
 		response.sendRedirect(request.getContextPath() + "/draw/about");
 		return null;
 	}

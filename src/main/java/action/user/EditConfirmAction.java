@@ -11,36 +11,56 @@ import javax.servlet.http.HttpSession;
 import action.Action;
 import domain.User;
 import service.UserService;
+import validation.Validation;
 
-//ユーザー情報の変更を実行するクラス
+//ユーザー情報を変更するクラス
 public class EditConfirmAction implements Action {
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response)
-			throws ServletException, IOException, SQLException {
+			throws ServletException, IOException,SQLException {
 		request.setCharacterEncoding("UTF-8");
 
-		//入力情報の取得。
-		String loginId = request.getParameter("editLoginId");
-		String password = request.getParameter("editPassword");
-		String name = request.getParameter("editName");
+		// ユーザーが入力した値を取得 
+		String editLoginId = request.getParameter("editLoginId");
+		String editPassword = request.getParameter("editPassword");
+		String editName = request.getParameter("editName");
 
-		// 更新後の会員情報をDomainに格納
-		HttpSession session = request.getSession(false);
-		User user = (User) session.getAttribute("user");
-		User newUser = new User(user.getId(), loginId, password, name, user.getAuth());
+		// バリデーション 
+		Validation validation = new Validation();
+		validation.isBlank("ログインID", editLoginId);
+		validation.isBlank("パスワード", editPassword);
+		validation.isBlank("お名前", editName);
+		validation.length("ログインID", editLoginId, 1, 8);
+		validation.length("パスワード", editPassword, 2, 10);
+		validation.length("お名前", editName, 1, 10);
 
-		UserService userService = new UserService();
-		boolean result = userService.updateUser(newUser);
-
-		// 更新に成功した場合はresultにtrueが格納されている
-		if (result) {
-			//更新された情報をスコープに保存
-			session.setAttribute("user", newUser);
-			return "/user/editDone";
-		} else {
-			// 会員情報の更新に失敗した場合はエラーメッセージを用意して編集画面へ戻す
-			request.setAttribute("editError", "ユーザー情報の更新に失敗しました。");
+		// 入力値エラーがあった場合、edit.jspに戻る。
+		if (validation.hasErrorMsg()) {
+			request.setAttribute("errorMsg", validation.getErrorMsgList());
 			return "/user/edit";
+			
+		} else {
+			// ログイン中のユーザーIDを取得
+		    HttpSession session = request.getSession(false);
+		    User user = (User) session.getAttribute("user");
+		    int id = user.getId();
+
+		    // ログインIDの重複チェック
+		    UserService userService = new UserService();
+		    boolean result = userService.isLoginIdAvailableForUpdate(id, editLoginId);
+
+		    if (!result) {
+		        validation.addErrorMsg("入力いただいた ID「" + editLoginId + "」はすでに使われています");
+		        request.setAttribute("errorMsg", validation.getErrorMsgList());
+		        return "/user/edit";
+		    }
+
+			
+			// 変更後の値をリクエストスコープへ保存して確認画面へ 
+			request.setAttribute("editLoginId", editLoginId);
+			request.setAttribute("editName", editName);
+			request.setAttribute("editPassword", editPassword);
+			return "/user/editConfirm";
 		}
 	}
 

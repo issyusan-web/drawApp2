@@ -9,7 +9,7 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
 import action.Action;
-import action.admin.DrawListAction;
+import action.draw.DrawListAction;
 import domain.DrawTarget;
 import domain.User;
 import service.DrawService;

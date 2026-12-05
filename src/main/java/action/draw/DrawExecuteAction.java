@@ -15,7 +15,7 @@ import domain.DrawTarget;
 import service.TargetService;
 
 //抽選対象をランダムに抽選するactionクラス
-public class RandomAction implements Action {
+public class DrawExecuteAction implements Action {
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException, SQLException {
