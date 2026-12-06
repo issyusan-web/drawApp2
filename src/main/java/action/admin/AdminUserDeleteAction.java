@@ -14,6 +14,8 @@ import service.UserService;
 
 //管理者用ユーザー削除確認画面への遷移を行うActionクラス
 public class AdminUserDeleteAction implements Action {
+
+	//管理者権限と削除対象のユーザー情報を確認し、削除確認画面へ遷移するメソッド
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException, SQLException {
@@ -35,6 +37,7 @@ public class AdminUserDeleteAction implements Action {
 		try {
 			userId = Integer.parseInt(userIdStr);
 		} catch (NumberFormatException e) {
+			//整数型に変換できない場合はユーザー一覧画面へ戻す
 			request.setAttribute("errorMsg", "指定されたユーザーは利用できません。");
 			new UserListAction().execute(request, response);
 			return "/admin/userAll";

@@ -10,31 +10,8 @@ import java.util.List;
 
 import dto.DrawDTO;
 
-//Drawsテーブルから情報を取得するDAO
+//drawsテーブルに関するDB操作を行うDAOクラス
 public class DrawDAO extends BaseDAO {
-	//DBから全件取得し、各インスタンスが格納されたListを返すメソッド。
-	public List<DrawDTO> selectByUserId(int userId) throws SQLException {
-		//取得したデータを持ったインスタンスたちを格納するList
-		List<DrawDTO> list = new ArrayList<>();
-		//SQLの準備
-		String sql = "SELECT id,name,user_id FROM draws WHERE user_id = ? ORDER BY id";
-
-		//DBに接続
-		try (Connection conn = getConnection();
-				PreparedStatement ps = conn.prepareStatement(sql)) {
-			ps.setInt(1, userId);
-
-			//SQLの実行
-			try (ResultSet rs = ps.executeQuery()) {
-				//取得した情報でDTOを作成し、Listに追加
-				while (rs.next()) {
-					DrawDTO draw = new DrawDTO(rs.getInt("id"), rs.getString("name"), rs.getInt("user_id"));
-					list.add(draw);
-				}
-			}
-		}
-		return list;
-	}
 
 	//DBに情報を登録するメソッド
 	public int insert(DrawDTO dto) throws SQLException {
@@ -67,7 +44,31 @@ public class DrawDAO extends BaseDAO {
 		return drawId;
 	}
 
-	//
+	//指定されたユーザーが所有するくじ引きを全件取得し、DTOのListを返すメソッド
+	public List<DrawDTO> selectByUserId(int userId) throws SQLException {
+		//取得したデータを持ったインスタンスたちを格納するList
+		List<DrawDTO> list = new ArrayList<>();
+		//SQLの準備
+		String sql = "SELECT id,name,user_id FROM draws WHERE user_id = ? ORDER BY id";
+
+		//DBに接続
+		try (Connection conn = getConnection();
+				PreparedStatement ps = conn.prepareStatement(sql)) {
+			ps.setInt(1, userId);
+
+			//SQLの実行
+			try (ResultSet rs = ps.executeQuery()) {
+				//取得した情報でDTOを作成し、Listに追加
+				while (rs.next()) {
+					DrawDTO draw = new DrawDTO(rs.getInt("id"), rs.getString("name"), rs.getInt("user_id"));
+					list.add(draw);
+				}
+			}
+		}
+		return list;
+	}
+
+	//指定されたくじ引きを削除し、削除件数を返すメソッド
 	public int delete(int drawId) throws SQLException {
 		int result = 0;
 		String sql = "DELETE FROM draws WHERE id = ?";
@@ -81,7 +82,7 @@ public class DrawDAO extends BaseDAO {
 		return result;
 	}
 
-	// ログイン中のユーザーが所有するくじ引きか確認する
+	//指定されたユーザーが所有するくじ引きか確認するメソッド
 	public boolean existsByIdAndUserId(int drawId, int userId) throws SQLException {
 		//SELECT 1 は、条件に一致するレコードが存在すれば、固定値の 1 を取得する書き方
 		String sql = "SELECT 1 FROM draws WHERE id = ? AND user_id = ?";

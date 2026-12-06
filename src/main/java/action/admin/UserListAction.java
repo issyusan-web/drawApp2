@@ -15,6 +15,7 @@ import service.UserService;
 
 //ユーザー一覧を取得し、リクエストスコープに保存するクラス
 public class UserListAction implements Action {
+	//管理者権限を確認し、全ユーザーの情報を取得してリクエストスコープに保存するメソッド
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException, SQLException {

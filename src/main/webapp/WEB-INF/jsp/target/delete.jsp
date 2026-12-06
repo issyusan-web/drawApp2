@@ -2,20 +2,25 @@
 	pageEncoding="UTF-8"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <!DOCTYPE html>
-<html>
+<html lang="ja">
 <head>
 <meta charset="UTF-8">
 <title>削除選択</title>
 <%@ include file="/WEB-INF/jsp/common/header.jsp"%>
 </head>
 
-<!-- 対象の選択削除、全削除、くじ引きの削除を選ぶJSP -->
+<%-- 抽選対象の選択削除・全削除・くじ引きの削除を選択する画面 --%>
 <body>
 	<h1 class="headline blue-design">削除選択ページ</h1>
-	<p style="text-align: right">${user.name}様ログイン中</p>
+	<p style="text-align: right">
+		<c:out value="${user.name}" />
+		様ログイン中
+	</p>
 	<c:if test="${not empty msg}">
 		<div class="error">
-			<h1>${msg}</h1>
+			<h1>
+				<c:out value="${msg}" />
+			</h1>
 		</div>
 	</c:if>
 
@@ -34,7 +39,9 @@
 				<tr>
 					<td>
 						<%--くじ引き名表示 --%>
-						<div class="member-icon">${draw.name}</div>
+						<div class="member-icon">
+							<c:out value="${draw.name}" />
+						</div>
 					</td>
 					<td>
 						<%--選択削除へ移動 --%>

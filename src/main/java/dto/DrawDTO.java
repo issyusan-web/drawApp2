@@ -1,9 +1,10 @@
 package dto;
 
+//くじ引きの情報をDAOとService間で受け渡すDTOクラス
 public class DrawDTO {
-	int id;
-	String name;
-	int userId;
+	private int id;
+	private String name;
+	private int userId;
 
 	public DrawDTO(int id, String name, int userId) {
 		super();

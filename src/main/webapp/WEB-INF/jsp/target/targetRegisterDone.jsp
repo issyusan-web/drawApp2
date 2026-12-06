@@ -3,20 +3,26 @@
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn"%>
 <!DOCTYPE html>
-<html>
+<html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>登録結果</title>
+<title>抽選対象登録完了画面</title>
 <%@ include file="/WEB-INF/jsp/common/header.jsp"%>
 </head>
 
-<!-- 抽選対象者の登録完了JSP -->
+<%-- 抽選対象登録完了画面 --%>
 <body>
-	<p style="text-align: right">${user.name}様ログイン中</p>
+	<p style="text-align: right">
+		<c:out value="${user.name}" />
+		様ログイン中
+	</p>
+
 	<div class="center">
 		<c:if test="${not empty msg}">
 			<div class="success">
-				<h1>${msg}</h1>
+				<h1>
+					<c:out value="${msg}" />
+				</h1>
 			</div>
 		</c:if>
 	</div>

@@ -1,6 +1,6 @@
-// /js/pass.js
+/*** パスワードの表示・非表示を切り替える ***/
 
-// 複数行対応版（一覧画面・マイページ共通）
+// パスワードの表示・非表示を切り替える関数（一覧画面・マイページ共通）
 function togglePassword(button) {
     const input = button.previousElementSibling; // 同じセル内の input 取得
     if (!input) return;

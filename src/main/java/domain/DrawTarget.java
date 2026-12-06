@@ -1,9 +1,10 @@
 package domain;
 
+//抽選対象の情報を保持するDomainクラス
 public class DrawTarget {
-	int id;
-	String name;
-	int drawId;
+	private int id;
+	private String name;
+	private int drawId;
 
 	public DrawTarget(int id, String name, int drawId) {
 		super();

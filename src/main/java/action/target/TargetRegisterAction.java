@@ -22,17 +22,19 @@ import validation.Validation;
 
 //抽選対象を新規に登録するactionクラス
 public class TargetRegisterAction implements Action {
+	//入力された情報をチェックし、抽選対象を登録するメソッド
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException, SQLException {
 		request.setCharacterEncoding("UTF-8");
 
-		//ユーザーIDの取得→これでどのユーザーが操作してるか決まる。
+		//ユーザーIDの取得→これでどのユーザーが操作してるか決まる
 		HttpSession session = request.getSession(false);
 		User user = (User) session.getAttribute("user");
 		int userId = user.getId();
 
-		//入力された抽選対象たちを取得。複数の値が取得できるので、配列で受け取る。
+		//入力された抽選対象たちを取得
+		//複数の値が取得できるので、配列で受け取る
 		String[] names = request.getParameterValues("name");
 		//配列をListに変換
 		List<String> nameList = new ArrayList<>();
@@ -40,7 +42,7 @@ public class TargetRegisterAction implements Action {
 			nameList = new ArrayList<>(Arrays.asList(names));
 		}
 
-		//入力された名前が保存されたListの中身をバリデーションする。
+		//入力された名前が保存されたListの中身をバリデーションする
 		Validation validation = new Validation();
 		nameList = validation.isBlank(nameList);
 
@@ -51,7 +53,7 @@ public class TargetRegisterAction implements Action {
 			return "/target/targetRegister";
 		}
 
-		//新規でくじ引きを作成する場合
+		//新規作成または既存のくじ引きの選択
 		int drawId = 0;
 		//新規に作成するくじ引きの名前を取得
 		String drawName = request.getParameter("drawName");
@@ -91,12 +93,12 @@ public class TargetRegisterAction implements Action {
 			targets.add(target);
 		}
 
-		//INSERTするためのserviceを呼び出す。
+		//INSERTするためのserviceを呼び出す
 		TargetService targetService = new TargetService();
-		//IDと名前がセットされたdomainインスタンスたちが保存されたListを渡す。
-		//成功した件数が返ってくる。
+		//IDと名前がセットされたdomainインスタンスたちが保存されたListを渡す
+		//成功した件数が返ってくる
 		int count = targetService.registerTargets(targets);
-		//リクエストスコープに件数を格納
+		//登録結果に応じたメッセージをリクエストスコープに格納
 		if (count > 0) {
 			request.setAttribute("msg", count + "件登録成功");
 			return "/target/targetRegisterDone";

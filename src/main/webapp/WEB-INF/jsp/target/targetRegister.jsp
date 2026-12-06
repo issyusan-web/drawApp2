@@ -2,20 +2,26 @@
 	pageEncoding="UTF-8"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <!DOCTYPE html>
-<html>
+<html lang="ja">
 <head>
 <meta charset="UTF-8">
 <title>抽選対象登録</title>
 <%@ include file="/WEB-INF/jsp/common/header.jsp"%>
 </head>
 
-<!-- メンバー登録するJSP -->
+<%-- 抽選対象登録画面 --%>
 <body>
 	<h1 class="headline blue-design">抽選対象登録</h1>
-	<p style="text-align: right">${user.name}様ログイン中</p>
+	<p style="text-align: right">
+		<c:out value="${user.name}" />
+		様ログイン中
+	</p>
+
 	<c:if test="${not empty msg}">
 		<div class="error">
-			<h1>${msg}</h1>
+			<h1>
+				<c:out value="${msg}" />
+			</h1>
 		</div>
 	</c:if>
 
@@ -26,7 +32,7 @@
 		<div class="container">
 			<select name="drawId">
 				<c:forEach var="draw" items="${drawsList}">
-					<option value="${draw.id}">${draw.name}</option>
+					<option value="${draw.id}"><c:out value="${draw.name}" /></option>
 				</c:forEach>
 			</select>
 		</div>
@@ -35,7 +41,7 @@
 		<div class="center">
 			<input type="text" name="drawName">
 		</div>
-		
+
 		<hr>
 
 		<div class="container">

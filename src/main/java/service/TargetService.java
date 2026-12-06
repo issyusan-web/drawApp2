@@ -11,17 +11,17 @@ import dto.DrawTargetDTO;
 //抽選対象に関するserviceクラス
 public class TargetService {
 
-	//DBに情報を追加するinsertメソッドを呼び出す。
+	//抽選対象をDBに登録するメソッド
 	public int registerTargets(List<DrawTarget> targets) throws SQLException {
 		List<DrawTargetDTO> list = new ArrayList<>();
 		for (DrawTarget tar : targets) {
-			//受け取ったdomainからDTOを作成し、Listに追加。
+			//受け取ったdomainからDTOを作成し、Listに追加
 			DrawTargetDTO dto = new DrawTargetDTO(tar.getName(), tar.getDrawId());
 			list.add(dto);
 		}
 
 		DrawTargetDAO dao = new DrawTargetDAO();
-		//DAOのinsertメソッドを呼び出して、成功件数を返す。
+		//DAOのinsertメソッドを呼び出して、成功件数を返す
 		int result = dao.insert(list);
 		return result;
 	}
@@ -35,19 +35,19 @@ public class TargetService {
 		//Domain用のリスト作成
 		List<DrawTarget> targets = new ArrayList<DrawTarget>();
 
-		//取得した全件分のインスタンスを保存するDomainのListを準備
+		//取得したDTOをDomainに変換し、リストに格納する
 		for (DrawTargetDTO dto : targetsList) {
 			targets.add(new DrawTarget(dto.getId(), dto.getName(), dto.getDrawId()));
 		}
 		return targets;
 	}
 
-	//受け取ったIDを元に、DBから１件分の情報を取得するメソッドを呼び出す。
+	//受け取ったIDを元に、DBから抽選対象の情報を1件取得するメソッド
 	public DrawTarget findTargetById(int targetId) throws SQLException {
 		DrawTargetDAO dao = new DrawTargetDAO();
 		DrawTargetDTO dto = dao.selectById(targetId);
 
-		//情報が取得出来ていればdomainを作成し返す。
+		//情報が取得出来ていればdomainを作成し返す
 		if (dto != null) {
 			DrawTarget target = new DrawTarget(dto.getId(), dto.getName(), dto.getDrawId());
 			return target;
@@ -56,9 +56,9 @@ public class TargetService {
 		}
 	}
 
-	//抽選対象情報をIDを元に削除するメソッドを呼び出す
+	//受け取ったIDを元に、抽選対象を1件削除するメソッド
 	public int deleteTargetByTargetId(int targetId) throws SQLException {
-		//DAOにIDを渡し、該当データを削除する。
+		//DAOにIDを渡し、該当データを削除する
 		DrawTargetDAO dao = new DrawTargetDAO();
 		int result = dao.deleteByTargetId(targetId);
 
@@ -66,22 +66,23 @@ public class TargetService {
 		return result;
 	}
 
-	//抽選対象情報をすべて削除するメソッドを呼び出す
+	//指定されたくじ引きの抽選対象をすべて削除するメソッド
 	public int deleteAllTargets(int drawId) throws SQLException {
 		DrawTargetDAO dao = new DrawTargetDAO();
-		//DAOのdeleteAllメソッドを呼び出して、成功件数を返す。
+		//DAOのdeleteAllメソッドを呼び出して、成功件数を返す
 		int result = dao.deleteAll(drawId);
 		return result;
 	}
 
-	// 0からListの要素数-1までのランダムな整数を生成
+	//抽選対象のリストからランダムに1件選択し、リストから取り除いて返すメソッド
 	public DrawTarget randomChoice(List<DrawTarget> targets) {
 		if (targets == null || targets.isEmpty()) {
-			return null; // 空リストなら何もしない
+			//リストがnullまたは空の場合はnullを返す
+			return null; 
 		}
-		//Listの要素の数、ランダムな整数を生成
+		//0からListの要素数-1までのランダムな整数を生成
 		int random = (int) (Math.random() * targets.size());
-		//Listから要素を削除し、その削除された要素を返す。
+		//Listから要素を削除し、その削除された要素を返す
 		return targets.remove(random);
 	}
 }

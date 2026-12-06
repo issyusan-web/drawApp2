@@ -40,11 +40,11 @@ import action.user.RegisterExecuteAction;
 @WebServlet("/draw/*")
 public class FrontController extends HttpServlet {
 
-	//リクエストのパスと、それに対応するActionインスタンスを格納するMap
+	//パスと、それに対応するActionインスタンスを格納するMap
 	private final Map<String, Action> actions = new HashMap<>();
 
-	//Servletが生成されたときに1回だけ実行されるメソッド
-	//機能が増えるごとに、リクエストのパスと、それに対応するActionインスタンスをMapに登録する
+	//Servletが生成されたときに１回だけ実行されるメソッド
+	//機能が増えるごとに、Mapにパスとインスタンスを格納していく
 	@Override
 	public void init() {
 		//ログイン処理
@@ -79,7 +79,7 @@ public class FrontController extends HttpServlet {
 		actions.put("/adminUserDeleteConfirm", new AdminUserDeleteExecuteAction());
 	}
 
-	//GETリクエストを受け取り、パスに応じた処理や画面遷移を行うメソッド
+	//GETリクエストを処理する画面遷移用メソッド
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
@@ -203,7 +203,7 @@ public class FrontController extends HttpServlet {
 				return;
 			}
 
-			//nextPathを使って遷移先のJSPを指定し、フォワードする
+			//nextPathを使ってJSPを表示する
 			RequestDispatcher rd = request.getRequestDispatcher("/WEB-INF/jsp" + nextPath + ".jsp");
 			rd.forward(request, response);
 
@@ -253,12 +253,12 @@ public class FrontController extends HttpServlet {
 		try {
 			//Actionのexecuteメソッドを実行し、遷移先のパスを取得する
 			nextPath = action.execute(request, response);
-			//遷移先が指定されていない場合は処理を終了する
+			//もしnextPathの中身がnullなら、処理を終了
 			if (nextPath == null) {
 				return;
 			}
 
-			//nextPathを使って遷移先のJSPを指定し、フォワードする
+			//nextPathを使ってJSPに遷移する
 			RequestDispatcher rd = request.getRequestDispatcher("/WEB-INF/jsp" + nextPath + ".jsp");
 			rd.forward(request, response);
 

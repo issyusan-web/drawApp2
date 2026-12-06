@@ -1,15 +1,12 @@
 package dto;
 
-//DBから取得したユーザー情報を保存するDTO。
+//ユーザー情報をDAOとService間で受け渡すDTOクラス
 public class UserDTO {
 	private int id;
 	private String loginId;
 	private String password;
 	private String name;
 	private int auth;
-
-	public UserDTO() {
-	}
 
 	public UserDTO(String loginId, String password, String name) {
 		this.loginId = loginId;
@@ -23,6 +20,9 @@ public class UserDTO {
 		this.password = password;
 		this.name = name;
 		this.auth = auth;
+	}
+
+	public UserDTO() {
 	}
 
 	public int getId() {

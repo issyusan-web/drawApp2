@@ -2,28 +2,36 @@
 	pageEncoding="UTF-8"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <!DOCTYPE html>
-<html>
+<html lang="ja">
 <head>
 <meta charset="UTF-8">
 <title>ユーザー情報編集画面</title>
 <%@ include file="/WEB-INF/jsp/common/header.jsp"%>
 </head>
-<!-- 管理者用ユーザー情報編集画面 -->
+
+<%-- 管理者用ユーザー情報編集画面 --%>
 <body>
 	<h1 class="headline blue-design">ユーザー情報編集画面</h1>
-	<p style="text-align: right">${user.name}様ログイン中</p>
-	<!-- 入力値チェック時のエラーメッセージ表示 -->
+	<p style="text-align: right">
+		<c:out value="${user.name}" />
+		様ログイン中
+	</p>
+
+	<%-- 入力値チェック時のエラーメッセージ表示 --%>
 	<c:if test="${not empty errorMsg}">
 		<ul>
 			<c:forEach var="msg" items="${errorMsg}">
-				<li style="color: red;">${msg}</li>
+				<li style="color: red;"><c:out value="${msg}" /></li>
 			</c:forEach>
 		</ul>
 	</c:if>
-	<!-- 更新失敗時のエラーメッセージ表示 -->
+
+	<%-- 更新失敗時のエラーメッセージ表示 --%>
 	<c:if test="${not empty editError}">
 		<div style="color: red;">
-			<p>${editError}</p>
+			<p>
+				<c:out value="${editError}" />
+			</p>
 		</div>
 	</c:if>
 	<h2 class="center">変更内容入力</h2>

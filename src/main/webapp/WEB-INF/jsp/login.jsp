@@ -2,25 +2,26 @@
 	pageEncoding="UTF-8"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <!DOCTYPE html>
-<html>
-
+<html lang="ja">
 <head>
 <meta charset="UTF-8">
 <title>ログイン画面</title>
 <%@ include file="/WEB-INF/jsp/common/header.jsp"%>
 </head>
 
-<!-- ユーザーログイン画面 -->
+<%-- ユーザーログイン画面 --%>
 <body>
 	<h1 class="headline blue-design">ログイン</h1>
-	<!-- IDやパスワードが間違ってたらエラーメッセージを表示 -->
+	<%-- IDやパスワードが間違っている場合はエラーメッセージを表示 --%>
 	<c:if test="${loginError != null}">
 		<div class="error">
-			<p>${loginError}</p>
+			<p>
+				<c:out value="${loginError}" />
+			</p>
 		</div>
 	</c:if>
 
-	<!-- ID・パスワードの入力フォーム -->
+	<%-- ID・パスワードの入力フォーム --%>
 	<form action="${pageContext.request.contextPath}/draw/login"
 		method="post">
 		<div class="center">

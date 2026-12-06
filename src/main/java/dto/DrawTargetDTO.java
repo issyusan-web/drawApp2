@@ -1,9 +1,10 @@
 package dto;
 
+//抽選対象の情報をDAOとService間で受け渡すDTOクラス
 public class DrawTargetDTO {
-	int id;
-	String name;
-	int drawId;
+	private int id;
+	private String name;
+	private int drawId;
 
 	public DrawTargetDTO(int id, String name, int drawId) {
 		super();

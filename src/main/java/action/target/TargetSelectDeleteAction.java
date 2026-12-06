@@ -15,6 +15,7 @@ import service.DrawService;
 
 //削除対象者の選択画面を表示するActionクラス
 public class TargetSelectDeleteAction implements Action {
+	//くじ引きの所有者を確認し、削除対象者の選択画面へ遷移するメソッド
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException, SQLException {
@@ -31,6 +32,7 @@ public class TargetSelectDeleteAction implements Action {
 		try {
 			drawId = Integer.parseInt(drawIdStr);
 		} catch (NumberFormatException e) {
+			//整数型に変換できない場合は削除対象選択画面へ戻す
 			request.setAttribute("msg", "指定されたくじ引きは利用できません。");
 			new DrawListAction().execute(request, response);
 			return "/target/delete";
@@ -40,6 +42,7 @@ public class TargetSelectDeleteAction implements Action {
 		DrawService drawService = new DrawService();
 		boolean result = drawService.isDrawOwnedByUser(drawId, userId);
 
+		//指定されたくじ引きを所有していない場合
 		if (!result) {
 			request.setAttribute("msg", "指定されたくじ引きは利用できません。");
 			new DrawListAction().execute(request, response);

@@ -2,19 +2,22 @@
 	pageEncoding="UTF-8"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <!DOCTYPE html>
-<html>
+<html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>全件削除確認</title>
+<title>抽選対象全削除確認画面</title>
 <%@ include file="/WEB-INF/jsp/common/header.jsp"%>
 </head>
 
-<!-- メンバーを全件削除していいか確認するJSP -->
+<%-- 抽選対象を全件削除していいか確認する画面 --%>
 <body>
-	<h1 class="headline blue-design">全件削除確認</h1>
-	<p style="text-align: right">${user.name}様ログイン中</p>
+	<h1 class="headline blue-design">抽選対象全削除確認</h1>
+	<p style="text-align: right">
+		<c:out value="${user.name}" />
+		様ログイン中
+	</p>
 
-	<h2 class="center">メンバーを全件削除します、よろしいですか？</h2>
+	<h2 class="center">抽選対象を全件削除します。よろしいですか？</h2>
 	<form action="${pageContext.request.contextPath}/draw/allDelete"
 		method="post">
 		<input type="hidden" name="drawId"

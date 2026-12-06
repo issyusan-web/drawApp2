@@ -2,22 +2,28 @@
 	pageEncoding="UTF-8"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <!DOCTYPE html>
-<html>
-
+<html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>削除確認画面</title>
+<title>管理者用ユーザー情報削除確認画面</title>
 <%@ include file="/WEB-INF/jsp/common/header.jsp"%>
 </head>
 
+<%-- 管理者用ユーザー情報削除確認画面 --%>
 <body>
 	<h1 class="headline blue-design">ユーザー情報削除確認画面</h1>
-	<p style="text-align: right">${user.name}様ログイン中</p>
+	<p style="text-align: right">
+		<c:out value="${user.name}" />
+		様ログイン中
+	</p>
+
 	<h2 class="center">下記の内容でよろしければ、削除ボタンを押してください。</h2>
-	<!-- 削除失敗時のエラーメッセージ表示 -->
+	<%-- 削除失敗時のエラーメッセージ表示 --%>
 	<c:if test="${not empty deleteError}">
 		<div style="color: red;">
-			<p>${deleteError}</p>
+			<p>
+				<c:out value="${deleteError}" />
+			</p>
 		</div>
 	</c:if>
 	<%-- 削除対象のユーザー情報を表示し、削除リクエストを送信するフォーム --%>
@@ -28,15 +34,15 @@
 			<table border="1">
 				<tr>
 					<th>ユーザーID</th>
-					<td>${targetUser.loginId}</td>
+					<td><c:out value="${targetUser.loginId}" /></td>
 				</tr>
 				<tr>
 					<th>お名前</th>
-					<td>${targetUser.name}</td>
+					<td><c:out value="${targetUser.name}" /></td>
 				</tr>
 				<tr>
 					<th>パスワード</th>
-					<td>${targetUser.password}</td>
+					<td><c:out value="${targetUser.password}" /></td>
 				</tr>
 			</table>
 		</div>

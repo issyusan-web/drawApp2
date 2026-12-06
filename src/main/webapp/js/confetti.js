@@ -1,9 +1,8 @@
 /*** 抽選時に放たれるクラッカー ***/
 
-
 window.addEventListener('load', function () {
 
-    // 中央付近から大きめにドカン
+    // 中央付近から大きめのクラッカーを発生させる
     confetti({
         particleCount: 180, 
         spread: 90,
@@ -23,5 +22,4 @@ window.addEventListener('load', function () {
         spread: 70,
         origin: { x: 0.8, y: 0.5 }
     });
-
 });

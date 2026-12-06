@@ -1,9 +1,10 @@
 package domain;
 
+//くじ引きの情報を保持するDomainクラス
 public class Draw {
-	int id;
-	String name;
-	int userId;
+	private int id;
+	private String name;
+	private int userId;
 
 	public Draw(int id, String name, int userId) {
 		super();

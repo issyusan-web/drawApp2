@@ -11,8 +11,33 @@ import dto.DrawTargetDTO;
 
 //抽選対象のテーブルに対して操作を行うDAOクラス
 public class DrawTargetDAO extends BaseDAO {
-	
-	//DBから全件取得し、各インスタンスが格納されたListを返すメソッド。
+
+	//複数の入力情報を全てINSERTするメソッド
+	public int insert(List<DrawTargetDTO> list) throws SQLException {
+		int result = 0;
+		//SQLの準備
+		String sql = "INSERT INTO draw_targets(name,draw_id) values(?,?)";
+
+		//DB接続、トランザクション開始
+		try (Connection conn = getConnection();
+				TransactionManager tm = new TransactionManager(conn);
+				PreparedStatement ps = conn.prepareStatement(sql);) {
+
+			//受け取ったListから1件ずつDTOインスタンスを取り出し、順番にINSERT文を実行する
+			for (DrawTargetDTO dto : list) {
+				//DTOから名前とくじ引きIDを取り出し、SQLにセット
+				ps.setString(1, dto.getName());
+				ps.setInt(2, dto.getDrawId());
+				//追加成功件数の合計を出す
+				result += ps.executeUpdate();
+			}
+			//コミットを指示する
+			tm.commit();
+		}
+		return result;
+	}
+
+	//指定されたくじ引きの抽選対象を全件取得し、DTOのListを返すメソッド
 	public List<DrawTargetDTO> selectByDrawId(int drawId) throws SQLException {
 		//取得したデータを持ったインスタンスたちを格納するList
 		List<DrawTargetDTO> list = new ArrayList<>();
@@ -37,32 +62,7 @@ public class DrawTargetDAO extends BaseDAO {
 		return list;
 	}
 
-	//複数の入力情報を全てINSERTするメソッド
-	public int insert(List<DrawTargetDTO> list) throws SQLException {
-		int result = 0;
-		//SQLの準備
-		String sql = "INSERT INTO draw_targets(name,draw_id) values(?,?)";
-
-		//DB接続、トランザクション開始
-		try (Connection conn = getConnection();
-				TransactionManager tm = new TransactionManager(conn);
-				PreparedStatement ps = conn.prepareStatement(sql);) {
-
-			//受け取ったListから１件ずつDTOインスタンスを取り出し、順番にINSERT文を実行するメソッド
-			for (DrawTargetDTO dto : list) {
-				//DTOからＩＤと名前を取り出し、SQLにセット
-				ps.setString(1, dto.getName());
-				ps.setInt(2, dto.getDrawId());
-				//追加成功件数の合計を出す
-				result += ps.executeUpdate();
-			}
-			//コミットする
-			tm.commit();
-		}
-		return result;
-	}
-
-	//受け取ったIDを元に、１件分の情報を取得し、DTOインスタンスを返すメソッド。
+	//受け取ったIDを元に、１件分の情報を取得し、DTOインスタンスを返すメソッド
 	public DrawTargetDTO selectById(int targetId) throws SQLException {
 		DrawTargetDTO dto = null;
 		//SQLの準備
@@ -98,7 +98,7 @@ public class DrawTargetDAO extends BaseDAO {
 			ps.setInt(1, targetId);
 			//SQLの実行
 			result = ps.executeUpdate();
-			//コミットする
+			//コミットを指示する
 			tm.commit();
 		}
 		return result;
@@ -118,7 +118,7 @@ public class DrawTargetDAO extends BaseDAO {
 			ps.setInt(1, drawId);
 			//SQLの実行
 			result = ps.executeUpdate();
-			//コミットする
+			//コミットを指示する
 			tm.commit();
 		}
 		return result;

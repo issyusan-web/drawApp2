@@ -8,24 +8,8 @@ import dao.DrawDAO;
 import domain.Draw;
 import dto.DrawDTO;
 
-//Drawテーブルに関するserviceクラス
+//くじ引きに関する処理を行うServiceクラス
 public class DrawService {
-	
-	//Drawテーブルから、受け取ったuserIdが持つ、くじ引きを全て取得するメソッド
-	public List<Draw> getDrawsByUserId(int userId) throws SQLException {
-		//DAOの呼び出し
-		DrawDAO drawDAO = new DrawDAO();
-		//全件取得、戻り値はインスタンスが入ったリスト
-		List<DrawDTO> drawsList = drawDAO.selectByUserId(userId);
-		//Domain用のリスト作成
-		List<Draw> draws = new ArrayList<>();
-
-		//取得した全件分のインスタンスを保存するDomainのListを準備
-		for (DrawDTO dto : drawsList) {
-			draws.add(new Draw(dto.getId(), dto.getName(), dto.getUserId()));
-		}
-		return draws;
-	}
 
 	//くじ引きを新規に作成するメソッド
 	public int createDraw(Draw draw) throws SQLException {
@@ -35,10 +19,26 @@ public class DrawService {
 		DrawDAO drawDAO = new DrawDAO();
 		int drawId = drawDAO.insert(dto);
 		return drawId;
-
 	}
-	
-	public int deleteDraw(int drawId)throws SQLException{
+
+	//Drawテーブルから、受け取ったuserIdが持つ、くじ引きを全て取得するメソッド
+	public List<Draw> getDrawsByUserId(int userId) throws SQLException {
+		//DAOの呼び出し
+		DrawDAO drawDAO = new DrawDAO();
+		//全件取得、戻り値はインスタンスが入ったリスト
+		List<DrawDTO> drawsList = drawDAO.selectByUserId(userId);
+		//Domain用のリスト作成
+		List<Draw> draws = new ArrayList<>();
+
+		//取得したDTOをDomainに変換し、リストに格納する
+		for (DrawDTO dto : drawsList) {
+			draws.add(new Draw(dto.getId(), dto.getName(), dto.getUserId()));
+		}
+		return draws;
+	}
+
+	//指定されたくじ引きを削除するメソッド
+	public int deleteDraw(int drawId) throws SQLException {
 		DrawDAO dao = new DrawDAO();
 		int result = dao.delete(drawId);
 		return result;
@@ -48,7 +48,7 @@ public class DrawService {
 	public boolean isDrawOwnedByUser(int drawId, int userId)
 			throws SQLException {
 		DrawDAO dao = new DrawDAO();
-		boolean result =dao.existsByIdAndUserId(drawId,userId);
+		boolean result = dao.existsByIdAndUserId(drawId, userId);
 		return result;
 	}
 }

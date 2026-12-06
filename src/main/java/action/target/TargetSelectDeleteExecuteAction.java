@@ -17,6 +17,7 @@ import service.TargetService;
 
 //選択された抽選対象の削除を実行するActionクラス
 public class TargetSelectDeleteExecuteAction implements Action {
+	//選択された抽選対象の存在と所有者を確認し、削除処理を実行するメソッド
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException, SQLException {
@@ -30,10 +31,11 @@ public class TargetSelectDeleteExecuteAction implements Action {
 		//渡されたtargetIdを取得
 		String targetIdStr = request.getParameter("targetId");
 		int targetId = 0;
-		//targetIdをintに変換。
+		//targetIdをintに変換
 		try {
 			targetId = Integer.parseInt(targetIdStr);
 		} catch (NumberFormatException e) {
+			//整数型に変換できない場合はくじ引きの選択画面へ戻す
 			request.setAttribute("msg", "指定された抽選対象は利用できません。");
 			new DrawListAction().execute(request, response);
 			return "/target/delete";
@@ -57,6 +59,7 @@ public class TargetSelectDeleteExecuteAction implements Action {
 		DrawService drawService = new DrawService();
 		boolean result = drawService.isDrawOwnedByUser(drawId, userId);
 
+		//指定されたくじ引きを所有していない場合
 		if (!result) {
 			request.setAttribute("msg", "指定された抽選対象は利用できません。");
 			new DrawListAction().execute(request, response);

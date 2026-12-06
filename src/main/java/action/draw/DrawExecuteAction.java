@@ -14,8 +14,9 @@ import action.Action;
 import domain.DrawTarget;
 import service.TargetService;
 
-//抽選対象をランダムに抽選するactionクラス
+//抽選対象一覧からランダムに当選者を選ぶクラス
 public class DrawExecuteAction implements Action {
+	//前回の当選者を終了メンバーに移動し、新しい当選者を選ぶメソッド
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException, SQLException {
@@ -25,6 +26,7 @@ public class DrawExecuteAction implements Action {
 		HttpSession session = request.getSession(false);
 
 		//終了したメンバーを保存するListを取得
+		//型の安全性を確認できないキャストに対するコンパイラの警告を抑制する
 		@SuppressWarnings("unchecked")
 		List<DrawTarget> finishedTargetList = (List<DrawTarget>) session.getAttribute("finishedTargetList");
 		//まだListが無ければ作成
@@ -43,7 +45,7 @@ public class DrawExecuteAction implements Action {
 		session.setAttribute("finishedTargetList", finishedTargetList);
 
 		//対象情報が入ったListをスコープから取得
-		//このアノテーションは「開発者が型安全性を理解したうえでキャストしている」という宣言
+		//型の安全性を確認できないキャストに対するコンパイラの警告を抑制する
 		@SuppressWarnings("unchecked")
 		List<DrawTarget> targetsList = (List<DrawTarget>) session.getAttribute("targetsList");
 		if (targetsList == null || targetsList.isEmpty()) {
@@ -53,10 +55,10 @@ public class DrawExecuteAction implements Action {
 
 		//新しい当選者をランダムに選ぶ
 		TargetService targetService = new TargetService();
-		//削除された対象の要素が返ってくる。
+		//削除された対象の要素が返ってくる
 		DrawTarget choiceTarget = targetService.randomChoice(targetsList);
 
-		//中身が入ってるなら、
+		//当選者を取得できなかった場合
 		if (choiceTarget == null) {
 			request.setAttribute("choiceError", "全てのメンバーを選び終わりました。");
 			return "/home";

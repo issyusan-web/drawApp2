@@ -14,6 +14,7 @@ import service.TargetService;
 
 //対象者一覧を取得し、リクエストスコープに保存するクラス
 public class TargetListAction implements Action {
+	//くじ引きIDを元に対象者一覧を取得し、リクエストスコープに保存するメソッド
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException, SQLException {

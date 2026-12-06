@@ -2,17 +2,21 @@
 	pageEncoding="UTF-8"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <!DOCTYPE html>
-<html>
-
+<html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>変更確認画面</title>
+<title>管理者用ユーザー情報編集確認画面</title>
 <%@ include file="/WEB-INF/jsp/common/header.jsp"%>
 </head>
-<!-- 管理者用ユーザー情報変更確認画面 -->
+
+<%-- 管理者用ユーザー情報編集確認画面 --%>
 <body>
 	<h1 class="headline blue-design">変更内容確認</h1>
-	<p style="text-align: right">${user.name}様ログイン中</p>
+	<p style="text-align: right">
+		<c:out value="${user.name}" />
+		様ログイン中
+	</p>
+
 	<h2 class="center">下記の内容でよろしければ、変更ボタンを押してください。</h2>
 	<%-- 変更内容を表示し、確定した編集内容を送信するフォーム --%>
 	<form

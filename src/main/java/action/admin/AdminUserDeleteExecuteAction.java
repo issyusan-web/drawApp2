@@ -14,6 +14,7 @@ import service.UserService;
 
 //管理者用ユーザー削除処理を行うActionクラス
 public class AdminUserDeleteExecuteAction implements Action {
+	//管理者権限と削除対象のユーザー情報を確認し、削除処理を実行するメソッド
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException, SQLException {
@@ -36,6 +37,7 @@ public class AdminUserDeleteExecuteAction implements Action {
 		try {
 			userDeleteId = Integer.parseInt(userIdStr);
 		} catch (NumberFormatException e) {
+			//整数型に変換できない場合はユーザー一覧画面へ戻す
 			request.setAttribute("errorMsg", "指定されたユーザーは利用できません。");
 			new UserListAction().execute(request, response);
 			return "/admin/userAll";
@@ -62,7 +64,7 @@ public class AdminUserDeleteExecuteAction implements Action {
 		//ユーザーの削除処理
 		boolean result = userService.deleteUser(userDeleteId);
 
-		//削除に成功した場合
+		//削除に失敗した場合
 		if (!result) {
 			request.setAttribute("errorMsg", "ユーザー情報の削除に失敗しました。");
 			new UserListAction().execute(request, response);

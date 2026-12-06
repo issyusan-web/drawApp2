@@ -15,6 +15,7 @@ import validation.Validation;
 
 //管理者によるユーザー編集内容を検証し、確認画面を表示するクラス
 public class AdminUserEditConfirmAction implements Action {
+	//管理者権限と編集対象のユーザー情報を確認し、入力内容を検証して確認画面へ遷移するメソッド
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException, SQLException {
@@ -40,6 +41,7 @@ public class AdminUserEditConfirmAction implements Action {
 		try {
 			userId = Integer.parseInt(editId);
 		} catch (NumberFormatException e) {
+			//整数型に変換できない場合はユーザー一覧画面へ戻す
 			request.setAttribute("errorMsg", "指定されたユーザーは利用できません。");
 			new UserListAction().execute(request, response);
 			return "/admin/userAll";
@@ -88,6 +90,7 @@ public class AdminUserEditConfirmAction implements Action {
 		//ログインIDの重複チェック
 		boolean result = userService.isLoginIdAvailableForUpdate(userId, editLoginId);
 
+		//ログインIDが既に使用されている場合
 		if (!result) {
 			request.setAttribute("editError", "既に使用されているログインIDです。");
 			return "/admin/adminUserEdit";

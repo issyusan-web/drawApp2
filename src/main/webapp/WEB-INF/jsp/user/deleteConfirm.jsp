@@ -2,41 +2,41 @@
 	pageEncoding="UTF-8"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <!DOCTYPE html>
-<html>
-
+<html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>削除確認画面</title>
+<title>ユーザー情報削除確認画面</title>
 <%@ include file="/WEB-INF/jsp/common/header.jsp"%>
 </head>
 
-<!-- ユーザー情報の削除確認画面 -->
+<%-- ユーザー情報の削除確認画面 --%>
 <body>
-	<h1 class="headline blue-design">会員情報削除確認画面</h1>
-	<p style="text-align: right">${user.name}様ログイン中</p>
+	<h1 class="headline blue-design">ユーザー情報削除確認画面</h1>
+	<p style="text-align: right"><c:out value="${user.name}" />様ログイン中</p>
+	
 	<h2 class="center">下記の内容でよろしければ、退会ボタンを押してください。</h2>
-	<!-- 削除失敗時のエラーメッセージ表示 -->
+	<%-- 削除失敗時のエラーメッセージ表示 --%>
 	<c:if test="${not empty deleteError}">
 		<div class="error">
-			<p>${deleteError}</p>
+			<p><c:out value="${deleteError}" /></p>
 		</div>
 	</c:if>
-	<h2 class="center">会員情報</h2>
+	<h2 class="center">ユーザー情報</h2>
 	<form action="${pageContext.request.contextPath}/draw/delete" method="post">
 		<div class="center">
 			<table border="1">
 				<tr>
 					<th>ユーザーID</th>
-					<td>${user.loginId}</td>
+					<td><c:out value="${user.loginId}" /></td>
 				</tr>
 				<tr>
 					<th>お名前</th>
-					<td>${user.name}</td>
+					<td><c:out value="${user.name}" /></td>
 				</tr>
 				<tr>
 					<th>パスワード</th>
 					<td><input type="password" class="passwordField"
-						value="${user.password}" readonly>
+						value="<c:out value='${user.password}' />" readonly>
 						<button type="button" onclick="togglePassword()">表示</button></td>
 				</tr>
 			</table>

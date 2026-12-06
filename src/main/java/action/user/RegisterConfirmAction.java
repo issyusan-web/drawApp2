@@ -12,7 +12,7 @@ import domain.User;
 import service.UserService;
 import validation.Validation;
 
-//新規ユーザー登録するクラス
+//新規ユーザー登録の入力内容を確認するクラス
 public class RegisterConfirmAction implements Action {
 	//ユーザーが入力した情報をチェックして、問題なければ内容確認画面へ移動するメソッド
 	@Override
@@ -25,7 +25,7 @@ public class RegisterConfirmAction implements Action {
 		String password = request.getParameter("password");
 		String name = request.getParameter("name");
 
-		// バリデーションで入力値チェック 
+		//未入力の項目がないか、入力された文字数が適切かを確認する
 		Validation validation = new Validation();
 		validation.isBlank("ユーザーID", loginId);
 		validation.isBlank("パスワード", password);
@@ -42,21 +42,21 @@ public class RegisterConfirmAction implements Action {
 			return "/user/register";
 		}
 
-		
-		// 新規登録したいユーザーが DB に既に存在するかチェック 
+		//入力されたログインIDが既に使われていないか確認する
 		UserService userService = new UserService();
-		//ユーザーが存在すればfalse、しない場合はtrueが result に格納される
+		//使用されていなければtrue、使用されていればfalseがresultに格納される
 		boolean result = userService.isLoginIdAvailable(loginId);
 
-		//resultの中身がtrueなら
+		//ログインIDが使用されていない場合
 		if (result) {
-			//問題なければ、ユーザー情報を Domain に格納 
+			//入力された情報をUserインスタンスに格納する
 			User user = new User(loginId, password, name);
-			// リクエストスコープに Domain を格納する
+			//リクエストスコープにユーザー情報を格納する
 			request.setAttribute("user", user);
+			//新規登録内容の確認画面へ遷移する
 			return "/user/registerConfirm";
 		} else {
-			// 既にユーザーが存在する場合はエラーメッセージを用意
+			//ログインIDが既に使用されている場合はエラーメッセージを用意する
 			validation.addErrorMsg("入力いただいた ID「" + loginId + "」 はすでに使われています");
 			//リクエストスコープにエラーメッセージを格納
 			request.setAttribute("errorMsg", validation.getErrorMsgList());

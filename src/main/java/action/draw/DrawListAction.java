@@ -16,6 +16,7 @@ import service.DrawService;
 
 //くじ引き一覧を取得し、リクエストスコープに保存するクラス
 public class DrawListAction implements Action {
+	//ログイン中のユーザーが所有するくじ引き一覧を取得し、リクエストスコープに保存するメソッド
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException, SQLException {

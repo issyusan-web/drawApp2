@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
+//DBへの接続処理を共通化するクラス
 public class BaseDAO {
 	//DBへの接続準備
 	//ローカル PostgreSQL 接続設定
@@ -12,9 +13,9 @@ public class BaseDAO {
 	private static final String DB_PASSWORD = "postgres";
 
 	// EC2 PostgreSQL 接続設定
-//	private static final String DB_URL = "jdbc:postgresql://localhost:5432/drawapp";
-//	private static final String DB_USER = "admin";
-//	private static final String DB_PASSWORD = "password";
+	//	private static final String DB_URL = "jdbc:postgresql://localhost:5432/drawapp";
+	//	private static final String DB_USER = "admin";
+	//	private static final String DB_PASSWORD = "password";
 
 	// スタティックイニシャライザでドライバ登録（必要な場合）
 	static {
@@ -25,12 +26,8 @@ public class BaseDAO {
 		}
 	}
 
-	//DBへの接続
+	//DBに接続し、Connectionを返すメソッド
 	public Connection getConnection() throws SQLException {
-		return DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
-	}
-	
-	public static Connection getConnection2() throws SQLException {
 		return DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
 	}
 }

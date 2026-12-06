@@ -11,35 +11,6 @@ import dto.UserDTO;
 //ユーザーに関するserviceクラス
 public class UserService {
 
-	//ユーザーが入力した情報をチェックするメソッド
-	public User authenticate(String loginId, String password) throws SQLException {
-		UserDAO userDAO = new UserDAO();
-		// Action から受け取ったパラメーターを DAO のメソッドへ渡す
-		UserDTO userDTO = userDAO.selectByLoginId(loginId);
-
-		// DAO での select 成功時は UserDTO にログインしたユーザー情報が格納されている
-		// ユーザーが入力した値と DB の値が等しいかチェック
-		if (userDTO != null && userDTO.getPassword().equals(password)) {
-			// 等しい場合は DTO の情報を user Domain に格納
-			User user = new User(userDTO.getLoginId(), userDTO.getPassword(), userDTO.getName());
-			user.setId(userDTO.getId());
-			user.setAuth(userDTO.getAuth());
-			//user Domainを返す
-			return user;
-		}
-		//ユーザーが存在しない、またはパスワードが一致しない場合はnullを返す。
-		return null;
-	}
-
-	//新規ユーザー登録時のログインID重複チェック
-	public boolean isLoginIdAvailable(String loginId) throws SQLException {
-		UserDAO userDAO = new UserDAO();
-		UserDTO userDTO = userDAO.selectByLoginId(loginId);
-
-		//ログインIDが使用されていなければtrueを返す
-		return userDTO == null;
-	}
-
 	//新規ユーザー登録を実行するメソッド
 	public boolean registerUser(User user) throws SQLException {
 		//受け取ったドメインをDTOへ保存
@@ -51,21 +22,35 @@ public class UserService {
 		return result == 1;
 	}
 
-	// ユーザー情報変更時のログインID重複チェック
-	public boolean isLoginIdAvailableForUpdate(int id, String loginId) throws SQLException {
-		UserDAO userDAO = new UserDAO();
-		UserDTO userDTO = userDAO.selectByLoginId(loginId);
+	//全ユーザーの情報を取得するメソッド
+	public List<User> getAllUsers() throws SQLException {
+		UserDAO dao = new UserDAO();
+		List<UserDTO> dtoList = dao.selectAll();
+		List<User> userList = new ArrayList<>();
 
-		// 入力されたログインIDが使われていない場合
-		if (userDTO == null) {
-			return true;
+		//DTOからDomainへ変換
+		for (UserDTO dto : dtoList) {
+			User user = new User(dto.getId(), dto.getLoginId(),
+					dto.getPassword(), dto.getName());
+			user.setAuth(dto.getAuth());
+			userList.add(user);
 		}
-		// 入力されたログインIDが自分自身のものである場合
-		if (userDTO.getId() == id) {
-			return true;
+		return userList;
+	}
+
+	//指定されたIDを元にユーザー情報を取得するメソッド
+	public User findById(int id) throws SQLException {
+		UserDAO dao = new UserDAO();
+		UserDTO dto = dao.selectById(id);
+		//対象ユーザーが存在しない場合
+		if (dto == null) {
+			return null;
 		}
-		// 入力されたログインIDが他のユーザーに使われている場合
-		return false;
+		//DTOからDomainへ変換
+		User user = new User(dto.getId(), dto.getLoginId(),
+				dto.getPassword(), dto.getName());
+		user.setAuth(dto.getAuth());
+		return user;
 	}
 
 	//ユーザー情報を変更するメソッド
@@ -89,34 +74,50 @@ public class UserService {
 		return result == 1;
 	}
 
-	//全ユーザー取得
-	public List<User> getAllUsers() throws SQLException {
-		UserDAO dao = new UserDAO();
-		List<UserDTO> dtoList = dao.selectAll();
-		List<User> userList = new ArrayList<>();
+	//ログインIDとパスワードを確認し、ユーザー認証を行うメソッド
+	public User authenticate(String loginId, String password) throws SQLException {
+		UserDAO userDAO = new UserDAO();
+		// Action から受け取ったパラメーターを DAO のメソッドへ渡す
+		UserDTO userDTO = userDAO.selectByLoginId(loginId);
 
-		//DTOからDomainへ変換
-		for (UserDTO dto : dtoList) {
-			User user = new User(dto.getId(), dto.getLoginId(),
-					dto.getPassword(), dto.getName());
-			user.setAuth(dto.getAuth());
-			userList.add(user);
+		//DAOでのselect成功時はUserDTOに該当するユーザー情報が格納されている
+		// ユーザーが入力した値と DB の値が等しいかチェック
+		if (userDTO != null && userDTO.getPassword().equals(password)) {
+			// 等しい場合は DTO の情報を user Domain に格納
+			User user = new User(userDTO.getLoginId(), userDTO.getPassword(), userDTO.getName());
+			user.setId(userDTO.getId());
+			user.setAuth(userDTO.getAuth());
+			//user Domainを返す
+			return user;
 		}
-		return userList;
+		//ユーザーが存在しない、またはパスワードが一致しない場合はnullを返す
+		return null;
 	}
 
-	//ID指定でユーザー取得
-	public User findById(int id) throws SQLException {
-		UserDAO dao = new UserDAO();
-		UserDTO dto = dao.selectById(id);
-		//対象ユーザーが存在しない場合
-		if (dto == null) {
-			return null;
-		}
-		//DTOからDomainへ変換
-		User user = new User(dto.getId(), dto.getLoginId(),
-				dto.getPassword(), dto.getName());
-		user.setAuth(dto.getAuth());
-		return user;
+	//新規ユーザー登録時のログインID重複チェックを行うメソッド
+	public boolean isLoginIdAvailable(String loginId) throws SQLException {
+		UserDAO userDAO = new UserDAO();
+		UserDTO userDTO = userDAO.selectByLoginId(loginId);
+
+		//ログインIDが使用されていなければtrueを返す
+		return userDTO == null;
 	}
+
+	//ユーザー情報変更時のログインID重複チェックを行うメソッド
+	public boolean isLoginIdAvailableForUpdate(int id, String loginId) throws SQLException {
+		UserDAO userDAO = new UserDAO();
+		UserDTO userDTO = userDAO.selectByLoginId(loginId);
+
+		// 入力されたログインIDが使われていない場合
+		if (userDTO == null) {
+			return true;
+		}
+		// 入力されたログインIDが自分自身のものである場合
+		if (userDTO.getId() == id) {
+			return true;
+		}
+		// 入力されたログインIDが他のユーザーに使われている場合
+		return false;
+	}
+
 }

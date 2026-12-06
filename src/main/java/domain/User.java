@@ -1,15 +1,12 @@
 package domain;
 
-//userDTOの値を保存するドメイン。
+//ユーザーの情報を保持するDomainクラス
 public class User {
 	private int id;
 	private String loginId;
 	private String password;
 	private String name;
 	private int auth;
-
-	public User() {
-	}
 
 	public User(String loginId, String password, String name) {
 		this.loginId = loginId;

@@ -14,6 +14,7 @@ import service.UserService;
 
 //管理者用のユーザー編集画面を表示するクラス
 public class AdminUserEditAction implements Action {
+	//管理者権限と編集対象のユーザー情報を確認し、編集画面へ遷移するメソッド
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException, SQLException {
@@ -35,6 +36,7 @@ public class AdminUserEditAction implements Action {
 		try {
 			userId = Integer.parseInt(userIdStr);
 		} catch (NumberFormatException e) {
+			//整数型に変換できない場合はユーザー一覧画面へ戻す
 			request.setAttribute("errorMsg", "指定されたユーザーは利用できません。");
 			new UserListAction().execute(request, response);
 			return "/admin/userAll";

@@ -3,29 +3,30 @@ package dao;
 import java.sql.Connection;
 import java.sql.SQLException;
 
+//トランザクションを管理するクラス
 public class TransactionManager implements AutoCloseable {
 	private Connection conn;
 	private boolean isCommit = false;
 
-	// コンストラクタで、データベース接続情報を引数で受け取ってフィールドで保持する
+	//データベース接続情報を引数で受け取り、フィールドで保持して自動コミットを無効にするコンストラクタ
 	public TransactionManager(Connection conn) throws SQLException {
 		this.conn = conn;
 		// 自動コミットモードをオフに設定(トランザクションの開始) 
 		conn.setAutoCommit(false);
 	}
 
-	// トランザクションをコミット（=処理を確定させる） 
+	//トランザクション終了時にコミットを行うように設定するメソッド 
 	public void commit() {
 		this.isCommit = true;
 	}
 
-	// トランザクションをロールバック（処理を巻き戻す） 
-	// DB 接続がない場合は例外をスローする。
+	//トランザクション終了時にロールバックを行うように設定するメソッド
 	public void rollback() {
 		isCommit = false;
 	}
 
-	// トランザクションを終了し、接続を閉じる。 
+	//フラグに応じてコミットまたはロールバックを実行し、DB接続を閉じるメソッド 
+	@Override
 	public void close() throws SQLException {
 		if (conn != null) {
 			try {
