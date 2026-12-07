@@ -26,7 +26,7 @@
 
 	<div class="member-container center">
 		<c:forEach var="draw" items="${drawsList}">
-			<form action="${pageContext.request.contextPath}/draw/home"
+			<form action="${pageContext.request.contextPath}/draw/play"
 				method="get">
 				<input type="hidden" name="drawId" value="${draw.id}">
 				<button type="submit" class="member-icon">

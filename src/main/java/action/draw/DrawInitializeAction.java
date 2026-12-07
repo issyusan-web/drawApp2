@@ -62,6 +62,6 @@ public class DrawInitializeAction implements Action {
 		session.removeAttribute("finishedTargetList");
 		session.removeAttribute("currentChoice");
 
-		return "/home";
+		return "/draw";
 	}
 }

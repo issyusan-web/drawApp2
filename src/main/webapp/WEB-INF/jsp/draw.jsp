@@ -65,7 +65,7 @@
 		</form>
 
 		<%-- リセット処理 --%>
-		<form action="${pageContext.request.contextPath}/draw/home"
+		<form action="${pageContext.request.contextPath}/draw/play"
 			method="get">
 			<input type="hidden" name="drawId" value="${sessionScope.drawId}">
 			<input type="image"

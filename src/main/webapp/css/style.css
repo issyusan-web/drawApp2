@@ -5,17 +5,8 @@ img,
 input[type="image"] {
 	/* 横幅を指定 */
 	width: 200px;
-
 	/* 縦横比を自動で維持 */
 	height: auto;
-}
-
-/* admin.jspの「ホームに戻る」画像に対して */
-img.home {
-	/* 横幅を指定 */
-	width: 355px;
-	/* 縦横比を自動で維持 */
-	height: 125px;
 }
 
 /* class="center" */

@@ -126,7 +126,7 @@ public class FrontController extends HttpServlet {
 				nextPath = "/admin";
 				break;
 			//抽選ページを表示
-			case "/home":
+			case "/play":
 				nextPath = new DrawInitializeAction().execute(request, response);
 				break;
 

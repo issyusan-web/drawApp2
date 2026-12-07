@@ -50,7 +50,7 @@ public class DrawExecuteAction implements Action {
 		List<DrawTarget> targetsList = (List<DrawTarget>) session.getAttribute("targetsList");
 		if (targetsList == null || targetsList.isEmpty()) {
 			request.setAttribute("choiceError", "全てのメンバーを選び終わりました。");
-			return "/home";
+			return "/draw";
 		}
 
 		//新しい当選者をランダムに選ぶ
@@ -61,7 +61,7 @@ public class DrawExecuteAction implements Action {
 		//当選者を取得できなかった場合
 		if (choiceTarget == null) {
 			request.setAttribute("choiceError", "全てのメンバーを選び終わりました。");
-			return "/home";
+			return "/draw";
 		}
 
 		//更新されたリストをセッションスコープに保存
@@ -70,6 +70,6 @@ public class DrawExecuteAction implements Action {
 		request.setAttribute("choiceTarget", choiceTarget);
 		//次回の抽選時に、終了者として扱うためにセッションに保存
 		session.setAttribute("currentChoice", choiceTarget);
-		return "/home";
+		return "/draw";
 	}
 }

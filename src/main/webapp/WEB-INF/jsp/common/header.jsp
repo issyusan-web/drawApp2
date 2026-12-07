@@ -1,7 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 
-<%-- 共通CSS・フォント・JavaScript読み込み用JSP --%>
+<%-- 各画面で共通して使用するCSS・フォント・JavaScriptを読み込むJSP --%>
+
 <%-- CSS --%>
 <link rel="stylesheet" type="text/css"
 	href="${pageContext.request.contextPath}/css/style.css" />
