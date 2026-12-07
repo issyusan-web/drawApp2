@@ -1,3 +1,5 @@
+-- このschema.sqlはpsqlで実行することを前提に書かれています。
+
 -- （必要なら）同名DBを先に削除
 -- DROP DATABASE IF EXISTS drawapp;
 
@@ -9,23 +11,26 @@ CREATE DATABASE drawapp
     WITH
     ENCODING = 'UTF8'
     TEMPLATE = template0;
+    
+-- drawappのDBへ移動
+\connect drawapp
 
 -- ② 既存テーブルがあれば削除（外部キーもまとめて落とす）
 DROP TABLE IF EXISTS draw_targets CASCADE;
-DROP TABLE IF EXISTS draw CASCADE;
+DROP TABLE IF EXISTS draws CASCADE;
 DROP TABLE IF EXISTS users  CASCADE;
 
 -- ③ usersテーブル（ユーザー情報）
 --   ・id              : 自動採番 PK
 --   ・login_id        : ログインID（ユニーク）
---   ・password_hash   : パスワード プログラム側でハッシュ化
+--   ・password        : パスワード 
 --   ・name            : 名前
 --   ・auth            : 権限 0=一般 / 1=管理者（デフォルト0）
 
 CREATE TABLE users (
     id        INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     login_id  VARCHAR(255) NOT NULL UNIQUE,
-    password_hash  VARCHAR(255) NOT NULL,
+    password  VARCHAR(255) NOT NULL,
     name      VARCHAR(255) NOT NULL,
     auth      INTEGER NOT NULL DEFAULT 0 CHECK (auth IN (0, 1))
 );
@@ -45,11 +50,11 @@ CREATE TABLE draws(
         ON DELETE CASCADE
 );
 
--- ⑤ entryテーブル（くじに登録する対象）
+-- ⑤ draw_targetsテーブル（くじに登録する対象）
 --   ・id       : 自動採番 PK
 --   ・name     : 対象名
 --   ・draw_id : draws.id へのFK
---              親ユーザー削除時に自動で一緒に削除（ON DELETE CASCADE）
+--              親のくじ引き削除時に自動で一緒に削除（ON DELETE CASCADE）
 
 CREATE TABLE draw_targets (
     id       INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
