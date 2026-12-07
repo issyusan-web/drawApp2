@@ -1,10 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
-<!-- URLにアクセスするとまずはこのjspに来る。LoginControllerへ移動 -->
+<%-- アプリケーションへの初回アクセス時に案内ページへ遷移するJSP --%>
 <%
-// フォワードでもOK（サーブレットで初期化したいならフォワード推奨）
+//FrontControllerの案内ページ表示処理へフォワードする
 request.getRequestDispatcher("/draw/about").forward(request, response);
-
-// もしくはリダイレクト
-// response.sendRedirect(request.getContextPath() + "/memberSelectAllController");
 %>
